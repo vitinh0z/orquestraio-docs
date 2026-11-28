@@ -1,0 +1,4 @@
+# Ferramentas locais (estado de agentes e notas de design). Nunca publicar:
+# docs/ é servido pelo GitHub Pages.
+.omc/
+.hallmark/
