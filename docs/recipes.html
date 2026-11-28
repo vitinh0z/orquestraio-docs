@@ -1,45 +1,19 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Recipes — Orquestraio Docs</title>
+<title>Recipes | Orquestraio Docs</title>
+<meta name="description" content="Padrões de integração com o Orquestraio: PIX com fallback para cartão, cobrança mensal, retry em outro gateway e webhooks sem duplicação.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<style>
-.recipe-card{
-  border:1px solid var(--border);border-radius:var(--radius-lg);
-  margin:2.5rem 0;overflow:hidden;
-}
-.recipe-header{
-  display:flex;align-items:center;gap:0.875rem;
-  padding:1.1rem 1.5rem;
-  background:var(--bg-alt);border-bottom:1px solid var(--border);
-}
-.recipe-num{
-  width:28px;height:28px;border-radius:50%;
-  background:var(--brand-faint2);border:1px solid rgba(139,92,246,0.3);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  font-family:var(--font-mono);font-size:0.7rem;font-weight:700;color:var(--brand);
-}
-.recipe-title{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--text);}
-.recipe-tag{font-family:var(--font-mono);font-size:0.6rem;color:var(--text-3);border:1px solid var(--border);padding:0.1rem 0.4rem;border-radius:4px;margin-left:auto;}
-.recipe-body{padding:1.5rem;}
-.recipe-body p{margin-bottom:1rem;}
-.recipe-body h3{font-size:0.85rem;font-weight:600;color:var(--text);margin:1.5rem 0 0.6rem;letter-spacing:-0.01em;}
-.recipe-body ol,.recipe-body ul{padding-left:1.25rem;margin:0.75rem 0 1rem;display:flex;flex-direction:column;gap:0.35rem;}
-.recipe-body li{font-size:0.84rem;color:var(--text-2);line-height:1.65;}
-.scenario-box{
-  display:flex;align-items:flex-start;gap:0.75rem;
-  padding:0.875rem 1rem;
-  background:var(--bg-surface);border:1px solid var(--border);
-  border-radius:var(--radius-md);margin-bottom:1.25rem;
-  font-size:0.83rem;color:var(--text-2);line-height:1.6;
-}
-.scenario-box svg{width:15px;height:15px;flex-shrink:0;margin-top:1px;color:var(--brand);}
-</style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -47,17 +21,14 @@
   <div class="topnav-inner">
     <a href="https://orquestraio.com" class="topnav-logo">
       <div class="topnav-logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
       </div>
       <span class="topnav-logo-text">Orquestraio</span>
       <span class="topnav-version">v0.4</span>
     </a>
     <div class="topnav-right">
-      <a href="https://github.com/vitinh0z/orquestraio" class="topnav-icon-btn" target="_blank" rel="noopener" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </a>
       <button class="topnav-icon-btn" onclick="toggleTheme()" title="Alternar tema">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg aria-hidden="true" focusable="false" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </div>
@@ -65,32 +36,32 @@
 
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-section">
-    <div class="sidebar-section-label">Inicio</div>
-    <a href="index.html" class="sidebar-item">Introducao</a>
+    <div class="sidebar-section-label">Início</div>
+    <a href="index.html" class="sidebar-item">Introdução</a>
     <a href="quickstart.html" class="sidebar-item">Primeiros Passos</a>
-    <a href="autenticacao.html" class="sidebar-item">Autenticacao</a>
-    <a href="glossario.html" class="sidebar-item">Glossario</a>
+    <a href="autenticacao.html" class="sidebar-item">Autenticação</a>
+    <a href="glossario.html" class="sidebar-item">Glossário</a>
     <a href="changelog.html" class="sidebar-item">Changelog</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">API</div>
-    <a href="referencia-api.html" class="sidebar-item">Referencia da API</a>
+    <a href="referencia-api.html" class="sidebar-item">Referência da API</a>
     <a href="processar-pagamento.html" class="sidebar-item">Processar Pagamento</a>
-    <a href="metodos-pagamento.html" class="sidebar-item">Metodos de Pagamento</a>
+    <a href="metodos-pagamento.html" class="sidebar-item">Métodos de Pagamento</a>
     <a href="smartrouter.html" class="sidebar-item">SmartRouter</a>
     <a href="webhooks.html" class="sidebar-item">Webhooks</a>
-    <a href="erros-status.html" class="sidebar-item">Erros & Status</a>
+    <a href="erros-status.html" class="sidebar-item">Erros &amp; Status</a>
     <a href="rate-limiting.html" class="sidebar-item">Rate Limiting</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Funcionalidades</div>
-    <a href="resiliencia.html" class="sidebar-item">Resiliencia</a>
-    <a href="seguranca.html" class="sidebar-item">Seguranca</a>
+    <a href="resiliencia.html" class="sidebar-item">Resiliência</a>
+    <a href="seguranca.html" class="sidebar-item">Segurança</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Guias</div>
-    <a href="sandbox.html" class="sidebar-item">Sandbox & MOCK</a>
-    <a href="migracao.html" class="sidebar-item">Guia de Migracao</a>
+    <a href="sandbox.html" class="sidebar-item">Sandbox &amp; MOCK</a>
+    <a href="migracao.html" class="sidebar-item">Guia de Migração</a>
     <a href="recipes.html" class="sidebar-item active">Recipes</a>
   </div>
 </aside>
@@ -98,24 +69,26 @@
 <div class="shell">
   <main class="main">
 
-    <div class="section-label">Guias</div>
+    <header class="page-head">
+    <nav class="crumb" aria-label="Navegação estrutural (breadcrumb)"><a href="index.html">Documentação</a><span aria-hidden="true">/</span>Guias</nav>
     <h1 class="section-title">Recipes</h1>
     <div class="reading-time-badge">
-      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
       12 min de leitura
     </div>
+    </header>
     <p class="section-desc">Padrões prontos para os cenários mais comuns de integração. Copie, adapte e use em produção.</p>
 
     <!-- ── RECIPE 1 ── -->
     <div class="recipe-card" id="ecommerce-pix-fallback">
       <div class="recipe-header">
         <div class="recipe-num">01</div>
-        <span class="recipe-title">E-commerce — PIX como primário, cartão como fallback</span>
-        <span class="recipe-tag">E-COMMERCE</span>
+        <span class="recipe-title">E-commerce: PIX como primário, cartão como fallback</span>
+        <span class="recipe-tag">E-commerce</span>
       </div>
       <div class="recipe-body">
         <div class="scenario-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
           <span><strong>Cenário:</strong> Sua loja quer oferecer PIX com desconto. Se o cliente não pagar em 30 minutos, você envia um link de cartão como alternativa. Dois pagamentos distintos, mas apenas um pode ser cobrado.</span>
         </div>
 
@@ -128,7 +101,7 @@
           <li>Quando um dos dois for aprovado, cancele o outro via webhook</li>
         </ol>
 
-        <h3>Passo 1 — Criar o pagamento PIX</h3>
+        <h3>Passo 1: Criar o pagamento PIX</h3>
         <div class="codeblock">
           <div class="codeblock-header">
             <div class="lang-tabs">
@@ -138,7 +111,7 @@
             <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
           </div>
           <div class="codeblock-body">
-<div class="tab-pane active" id="r1-js"><span class="t-key">async function</span> createPixPayment(order) {
+<pre class="tab-pane active" id="r1-js"><span class="t-key">async function</span> createPixPayment(order) {
   <span class="t-key">const</span> res = <span class="t-key">await</span> fetch(<span class="t-str">'https://api.orquestraio.com/v1/payments'</span>, {
     method: <span class="t-str">'POST'</span>,
     headers: {
@@ -171,8 +144,8 @@
   }, { delay: <span class="t-num">30 * 60 * 1000</span> });
 
   <span class="t-key">return</span> payment;
-}</div>
-<div class="tab-pane" id="r1-py">import requests, os
+}</pre>
+<pre class="tab-pane" id="r1-py">import requests, os
 
 <span class="t-key">def</span> create_pix_payment(order):
     res = requests.post(
@@ -194,18 +167,18 @@
         <span class="t-str">"pix_code"</span>: res[<span class="t-str">"details"</span>][<span class="t-str">"pixCode"</span>],
     })
     queue.schedule(<span class="t-str">"offer_card_fallback"</span>, order[<span class="t-str">"id"</span>], delay_minutes=<span class="t-num">30</span>)
-    <span class="t-key">return</span> res</div>
+    <span class="t-key">return</span> res</pre>
           </div>
         </div>
 
-        <h3>Passo 2 — Fallback para cartão (após 30min)</h3>
+        <h3>Passo 2: Fallback para cartão (após 30min)</h3>
         <div class="codeblock">
           <div class="codeblock-header">
             <div class="lang-tabs"><button class="lang-tab active">JavaScript</button></div>
             <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
           </div>
           <div class="codeblock-body">
-<div class="tab-pane active"><span class="t-key">async function</span> offerCardFallback({ orderId, pixPaymentId }) {
+<pre class="tab-pane active"><span class="t-key">async function</span> offerCardFallback({ orderId, pixPaymentId }) {
   <span class="t-key">const</span> order = <span class="t-key">await</span> db.orders.findById(orderId);
 
   <span class="t-comment">// Só age se PIX ainda não foi pago</span>
@@ -232,13 +205,13 @@
       metadata: { orderId },
     }),
   }).then(r => r.json());
-}</div>
+}</pre>
           </div>
         </div>
 
         <div class="callout callout-info">
           <span class="callout-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
           </span>
           <div class="callout-body"><strong>Idempotência:</strong> Use prefixos diferentes (<code>pix-{orderId}</code> vs <code>card-{orderId}</code>) para que o Orquestraio trate como duas transações independentes. Nunca reutilize a mesma chave para métodos diferentes.</div>
         </div>
@@ -249,12 +222,12 @@
     <div class="recipe-card" id="saas-recorrente">
       <div class="recipe-header">
         <div class="recipe-num">02</div>
-        <span class="recipe-title">SaaS recorrente — cobrança mensal bulletproof</span>
-        <span class="recipe-tag">SAAS</span>
+        <span class="recipe-title">SaaS recorrente: cobrança mensal sem duplicidade</span>
+        <samp class="recipe-tag">SAAS</samp>
       </div>
       <div class="recipe-body">
         <div class="scenario-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
           <span><strong>Cenário:</strong> Job cron que cobra todos os planos no dia 1º do mês. O job pode rodar duas vezes por bug, ou um worker pode reprocessar uma mensagem da fila. A cobrança deve ser feita exatamente uma vez por mês por cliente.</span>
         </div>
 
@@ -270,7 +243,7 @@
             <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
           </div>
           <div class="codeblock-body">
-<div class="tab-pane active" id="r2-js"><span class="t-key">async function</span> billSubscription(subscription) {
+<pre class="tab-pane active" id="r2-js"><span class="t-key">async function</span> billSubscription(subscription) {
   <span class="t-key">const</span> billingMonth = <span class="t-key">new</span> Date().toISOString().slice(<span class="t-num">0</span>, <span class="t-num">7</span>); <span class="t-comment">// "2026-06"</span>
 
   <span class="t-comment">// Chave determinística: mesma sub + mesmo mês = mesma key</span>
@@ -308,8 +281,8 @@
   }
 
   <span class="t-key">return</span> payment;
-}</div>
-<div class="tab-pane" id="r2-py">import requests, os
+}</pre>
+<pre class="tab-pane" id="r2-py">import requests, os
 from datetime import datetime
 
 <span class="t-key">def</span> bill_subscription(subscription):
@@ -340,15 +313,15 @@ from datetime import datetime
     <span class="t-key">if</span> r.status_code == <span class="t-num">409</span>:
         <span class="t-key">return</span> {<span class="t-str">"already_billed"</span>: <span class="t-nil">True</span>}
 
-    <span class="t-key">return</span> r.json()</div>
+    <span class="t-key">return</span> r.json()</pre>
           </div>
         </div>
 
         <div class="callout callout-success">
           <span class="callout-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
           </span>
-          <div class="callout-body"><strong>HTTP 409 é seu amigo:</strong> Quando você recebe 409 com <code>IDEMPOTENCY_CONFLICT</code> usando a mesma chave e mesmo payload, significa que o pagamento já existe. Logue e siga em frente — não é erro.</div>
+          <div class="callout-body"><strong>HTTP 409 não é falha:</strong> Quando você recebe 409 com <code>IDEMPOTENCY_CONFLICT</code> usando a mesma chave e o mesmo payload, o pagamento já existe. Registre em log e siga em frente.</div>
         </div>
       </div>
     </div>
@@ -358,17 +331,17 @@ from datetime import datetime
       <div class="recipe-header">
         <div class="recipe-num">03</div>
         <span class="recipe-title">Retry manual com gateway diferente</span>
-        <span class="recipe-tag">RESILIÊNCIA</span>
+        <span class="recipe-tag">Resiliência</span>
       </div>
       <div class="recipe-body">
         <div class="scenario-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <span><strong>Cenário:</strong> Você força um gateway específico mas ele recusa o pagamento por razão técnica (timeout, instabilidade). Você quer tentar o mesmo pagamento em outro gateway automaticamente, sem cobrar duas vezes.</span>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <span><strong>Cenário:</strong> Você força um gateway específico, mas ele recusa o pagamento por razão técnica (timeout, instabilidade). Você quer tentar o mesmo pagamento em outro gateway automaticamente, sem cobrar duas vezes.</span>
         </div>
 
         <div class="callout callout-tip">
           <span class="callout-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
           </span>
           <div class="callout-body"><strong>Prefira o SmartRouter:</strong> Se você omitir <code>metadata.gateway</code>, o Orquestraio já faz esse fallback automaticamente com Circuit Breaker. Use este recipe apenas quando precisar forçar a ordem dos gateways manualmente.</div>
         </div>
@@ -382,7 +355,7 @@ from datetime import datetime
             <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
           </div>
           <div class="codeblock-body">
-<div class="tab-pane active" id="r3-js"><span class="t-key">const</span> GATEWAY_PRIORITY = [<span class="t-str">'STRIPE'</span>, <span class="t-str">'MERCADO_PAGO'</span>, <span class="t-str">'PAYPAL'</span>];
+<pre class="tab-pane active" id="r3-js"><span class="t-key">const</span> GATEWAY_PRIORITY = [<span class="t-str">'STRIPE'</span>, <span class="t-str">'MERCADO_PAGO'</span>, <span class="t-str">'PAYPAL'</span>];
 
 <span class="t-comment">// Códigos que indicam problema no gateway (não no cartão)</span>
 <span class="t-key">const</span> GATEWAY_ERRORS = [<span class="t-str">'gateway_timeout'</span>, <span class="t-str">'processing_error'</span>, <span class="t-str">'gateway_unavailable'</span>];
@@ -417,8 +390,8 @@ from datetime import datetime
   }
 
   <span class="t-key">throw new</span> Error(<span class="t-str">'Todos os gateways falharam'</span>);
-}</div>
-<div class="tab-pane" id="r3-py">import requests, os
+}</pre>
+<pre class="tab-pane" id="r3-py">import requests, os
 
 GATEWAY_PRIORITY = [<span class="t-str">"STRIPE"</span>, <span class="t-str">"MERCADO_PAGO"</span>, <span class="t-str">"PAYPAL"</span>]
 GATEWAY_ERRORS = {<span class="t-str">"gateway_timeout"</span>, <span class="t-str">"processing_error"</span>, <span class="t-str">"gateway_unavailable"</span>}
@@ -445,7 +418,7 @@ GATEWAY_ERRORS = {<span class="t-str">"gateway_timeout"</span>, <span class="t-s
         <span class="t-key">if</span> decline_code <span class="t-key">not in</span> GATEWAY_ERRORS:
             <span class="t-key">return</span> r  <span class="t-comment"># erro do cliente, não do gateway</span>
 
-    <span class="t-key">raise</span> Exception(<span class="t-str">"Todos os gateways falharam"</span>)</div>
+    <span class="t-key">raise</span> Exception(<span class="t-str">"Todos os gateways falharam"</span>)</pre>
           </div>
         </div>
       </div>
@@ -455,13 +428,13 @@ GATEWAY_ERRORS = {<span class="t-str">"gateway_timeout"</span>, <span class="t-s
     <div class="recipe-card" id="webhook-sem-duplicacao">
       <div class="recipe-header">
         <div class="recipe-num">04</div>
-        <span class="recipe-title">Webhook confiável — processar sem duplicação</span>
-        <span class="recipe-tag">WEBHOOKS</span>
+        <span class="recipe-title">Webhook: processar sem duplicação</span>
+        <samp class="recipe-tag">WEBHOOKS</samp>
       </div>
       <div class="recipe-body">
         <div class="scenario-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <span><strong>Cenário:</strong> O Orquestraio (e os gateways upstream) reenviam webhooks em caso de falha de entrega. Seu endpoint pode receber o mesmo evento 2–3 vezes. A lógica de negócio (liberar acesso, enviar NF) deve rodar exatamente uma vez.</span>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <span><strong>Cenário:</strong> O Orquestraio (e os gateways upstream) reenviam webhooks em caso de falha de entrega. Seu endpoint pode receber o mesmo evento 2 ou 3 vezes. A lógica de negócio (liberar acesso, enviar NF) deve rodar exatamente uma vez.</span>
         </div>
 
         <div class="codeblock">
@@ -473,7 +446,7 @@ GATEWAY_ERRORS = {<span class="t-str">"gateway_timeout"</span>, <span class="t-s
             <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
           </div>
           <div class="codeblock-body">
-<div class="tab-pane active" id="r4-js">app.post(<span class="t-str">'/webhooks/orquestraio'</span>, <span class="t-key">async</span> (req, res) => {
+<pre class="tab-pane active" id="r4-js">app.post(<span class="t-str">'/webhooks/orquestraio'</span>, <span class="t-key">async</span> (req, res) => {
   <span class="t-comment">// 1. Validar assinatura HMAC antes de qualquer coisa</span>
   <span class="t-key">const</span> signature = req.headers[<span class="t-str">'x-oz-signature'</span>];
   <span class="t-key">if</span> (!validateHmac(req.rawBody, signature, process.env.OZ_WEBHOOK_SECRET)) {
@@ -503,8 +476,8 @@ GATEWAY_ERRORS = {<span class="t-str">"gateway_timeout"</span>, <span class="t-s
 
   <span class="t-comment">// 5. Sempre responder 200 para o Orquestraio parar de reenviar</span>
   res.status(<span class="t-num">200</span>).json({ received: <span class="t-nil">true</span> });
-});</div>
-<div class="tab-pane" id="r4-py">from fastapi import Request, HTTPException
+});</pre>
+<pre class="tab-pane" id="r4-py">from fastapi import Request, HTTPException
 import hmac, hashlib, os
 
 @app.post(<span class="t-str">"/webhooks/orquestraio"</span>)
@@ -536,13 +509,13 @@ import hmac, hashlib, os
         notify_decline(event.get(<span class="t-str">"metadata"</span>, {}).get(<span class="t-str">"orderId"</span>))
 
     <span class="t-comment"># 5. Sempre 200</span>
-    <span class="t-key">return</span> {<span class="t-str">"received"</span>: <span class="t-nil">True</span>}</div>
+    <span class="t-key">return</span> {<span class="t-str">"received"</span>: <span class="t-nil">True</span>}</pre>
           </div>
         </div>
 
         <div class="callout callout-warning">
           <span class="callout-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </span>
           <div class="callout-body"><strong>Grave antes de agir:</strong> Registre o <code>eventId</code> no banco <em>antes</em> de executar a lógica de negócio. Se você agir primeiro e a gravação falhar, você pode executar duas vezes. Ver <a href="webhooks.html">Webhooks</a> para o formato completo do evento.</div>
         </div>
@@ -565,9 +538,9 @@ function toggleTheme(){
 }
 function applyTheme(){
   const saved=localStorage.getItem('theme');
-  if(saved==='light'){
-    document.documentElement.setAttribute('data-theme','light');
-    document.getElementById('themeIcon').innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  if(saved==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.getElementById('themeIcon').innerHTML='<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
   }
 }
 applyTheme();

@@ -1,13 +1,19 @@
 ﻿<!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartRouter — Orquestraio Docs</title>
+<title>SmartRouter | Orquestraio Docs</title>
+<meta name="description" content="O SmartRouter seleciona o gateway de cada pagamento por moeda, método e valor, e aceita sobrescrita pelo campo metadata.gateway.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -15,17 +21,14 @@
   <div class="topnav-inner">
     <a href="https://orquestraio.com" class="topnav-logo">
       <div class="topnav-logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
       </div>
       <span class="topnav-logo-text">Orquestraio</span>
       <span class="topnav-version">v0.4</span>
     </a>
     <div class="topnav-right">
-      <a href="https://github.com/vitinh0z/orquestraio" class="topnav-icon-btn" target="_blank" rel="noopener" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </a>
       <button class="topnav-icon-btn" onclick="toggleTheme()" title="Alternar tema">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg aria-hidden="true" focusable="false" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </div>
@@ -33,32 +36,32 @@
 
 <aside class="sidebar">
   <div class="sidebar-section">
-    <div class="sidebar-section-label">Inicio</div>
-    <a href="index.html" class="sidebar-item">Introducao</a>
+    <div class="sidebar-section-label">Início</div>
+    <a href="index.html" class="sidebar-item">Introdução</a>
     <a href="quickstart.html" class="sidebar-item">Primeiros Passos</a>
-    <a href="autenticacao.html" class="sidebar-item">Autenticacao</a>
-    <a href="glossario.html" class="sidebar-item">Glossario</a>
+    <a href="autenticacao.html" class="sidebar-item">Autenticação</a>
+    <a href="glossario.html" class="sidebar-item">Glossário</a>
     <a href="changelog.html" class="sidebar-item">Changelog</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">API</div>
-    <a href="referencia-api.html" class="sidebar-item">Referencia da API</a>
+    <a href="referencia-api.html" class="sidebar-item">Referência da API</a>
     <a href="processar-pagamento.html" class="sidebar-item">Processar Pagamento</a>
-    <a href="metodos-pagamento.html" class="sidebar-item">Metodos de Pagamento</a>
+    <a href="metodos-pagamento.html" class="sidebar-item">Métodos de Pagamento</a>
     <a href="smartrouter.html" class="sidebar-item active">SmartRouter</a>
     <a href="webhooks.html" class="sidebar-item">Webhooks</a>
-    <a href="erros-status.html" class="sidebar-item">Erros & Status</a>
+    <a href="erros-status.html" class="sidebar-item">Erros &amp; Status</a>
     <a href="rate-limiting.html" class="sidebar-item">Rate Limiting</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Funcionalidades</div>
-    <a href="resiliencia.html" class="sidebar-item">Resiliencia</a>
-    <a href="seguranca.html" class="sidebar-item">Seguranca</a>
+    <a href="resiliencia.html" class="sidebar-item">Resiliência</a>
+    <a href="seguranca.html" class="sidebar-item">Segurança</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Guias</div>
-    <a href="sandbox.html" class="sidebar-item">Sandbox & MOCK</a>
-    <a href=migracao.html class=sidebar-item>Guia de Migracao</a>
+    <a href="sandbox.html" class="sidebar-item">Sandbox &amp; MOCK</a>
+    <a href=migracao.html class=sidebar-item>Guia de Migração</a>
     <a href=recipes.html class=sidebar-item>Recipes</a>
   </div>
 </aside>
@@ -66,12 +69,14 @@
 <div class="shell">
   <main class="main">
 
-    <div class="section-label">API</div>
+    <header class="page-head">
+    <nav class="crumb" aria-label="Navegação estrutural (breadcrumb)"><a href="index.html">Documentação</a><span aria-hidden="true">/</span>API</nav>
     <h1 class="section-title">SmartRouter</h1>
     <div class="reading-time-badge">
-      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
       2 min de leitura
     </div>
+    </header>
     <p class="section-desc">Seleção automática de gateway por moeda, método e valor. Sobrescreva com <code>metadata.gateway</code> quando necessário.</p>
 
     <h2>Regras de Roteamento</h2>
@@ -89,34 +94,34 @@
     <h2>Status dos Gateways</h2>
     <div class="gateway-row">
       <div class="gateway-item" style="background:var(--bg-2);border-bottom:1px solid var(--border);">
-        <span style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);font-weight:600;">Gateway</span>
-        <span style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);font-weight:600;">Moedas</span>
-        <span style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);font-weight:600;">Status</span>
-        <span style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);font-weight:600;">Credencial</span>
+        <span style="font-family:var(--font-mono);font-size:0.8125rem;color:var(--text-3);font-weight:600;">Gateway</span>
+        <span style="font-family:var(--font-mono);font-size:0.8125rem;color:var(--text-3);font-weight:600;">Moedas</span>
+        <span style="font-family:var(--font-mono);font-size:0.8125rem;color:var(--text-3);font-weight:600;">Status</span>
+        <span style="font-family:var(--font-mono);font-size:0.8125rem;color:var(--text-3);font-weight:600;">Credencial</span>
       </div>
       <div class="gateway-item">
-        <span class="gateway-name">STRIPE</span>
-        <span style="color:var(--text-2);font-family:var(--font-mono);font-size:0.72rem;">BRL, USD, EUR</span>
-        <span class="gateway-status"><span class="dot dot-green"></span><span style="color:var(--emerald);font-size:0.7rem;font-family:var(--font-mono);">Ativo</span></span>
-        <span style="color:var(--text-3);font-family:var(--font-mono);font-size:0.7rem;">sk_live_...</span>
+        <samp class="gateway-name">STRIPE</samp>
+        <samp style="color:var(--text-2);font-family:var(--font-mono);font-size:0.8125rem;">BRL, USD, EUR</samp>
+        <span class="gateway-status"><span style="color:var(--emerald);font-size:0.8125rem;font-family:var(--font-mono);">Ativo</span></span>
+        <span style="color:var(--text-3);font-family:var(--font-mono);font-size:0.8125rem;">sk_live_...</span>
       </div>
       <div class="gateway-item">
-        <span class="gateway-name">MERCADO_PAGO</span>
-        <span style="color:var(--text-2);font-family:var(--font-mono);font-size:0.72rem;">BRL</span>
-        <span class="gateway-status"><span class="dot dot-green"></span><span style="color:var(--emerald);font-size:0.7rem;font-family:var(--font-mono);">Ativo</span></span>
-        <span style="color:var(--text-3);font-family:var(--font-mono);font-size:0.7rem;">APP_USR_...</span>
+        <samp class="gateway-name">MERCADO_PAGO</samp>
+        <span style="color:var(--text-2);font-family:var(--font-mono);font-size:0.8125rem;">BRL</span>
+        <span class="gateway-status"><span style="color:var(--emerald);font-size:0.8125rem;font-family:var(--font-mono);">Ativo</span></span>
+        <samp style="color:var(--text-3);font-family:var(--font-mono);font-size:0.8125rem;">APP_USR_...</samp>
       </div>
       <div class="gateway-item">
-        <span class="gateway-name">PAYPAL</span>
-        <span style="color:var(--text-2);font-family:var(--font-mono);font-size:0.72rem;">USD, EUR</span>
-        <span class="gateway-status"><span class="dot dot-amber"></span><span style="color:var(--amber);font-size:0.7rem;font-family:var(--font-mono);">Beta</span></span>
-        <span style="color:var(--text-3);font-family:var(--font-mono);font-size:0.7rem;">clientId:secret</span>
+        <samp class="gateway-name">PAYPAL</samp>
+        <samp style="color:var(--text-2);font-family:var(--font-mono);font-size:0.8125rem;">USD, EUR</samp>
+        <span class="gateway-status"><span style="color:var(--amber);font-size:0.8125rem;font-family:var(--font-mono);">Beta</span></span>
+        <span style="color:var(--text-3);font-family:var(--font-mono);font-size:0.8125rem;">clientId:secret</span>
       </div>
       <div class="gateway-item">
-        <span class="gateway-name">MOCK</span>
-        <span style="color:var(--text-2);font-family:var(--font-mono);font-size:0.72rem;">Qualquer</span>
-        <span class="gateway-status"><span class="dot dot-amber"></span><span style="color:var(--amber);font-size:0.7rem;font-family:var(--font-mono);">Dev only</span></span>
-        <span style="color:var(--text-3);font-family:var(--font-mono);font-size:0.7rem;">qualquer string</span>
+        <samp class="gateway-name">MOCK</samp>
+        <span style="color:var(--text-2);font-family:var(--font-mono);font-size:0.8125rem;">Qualquer</span>
+        <span class="gateway-status"><span style="color:var(--amber);font-size:0.8125rem;font-family:var(--font-mono);">Dev only</span></span>
+        <span style="color:var(--text-3);font-family:var(--font-mono);font-size:0.8125rem;">qualquer string</span>
       </div>
     </div>
 
@@ -152,9 +157,9 @@ function toggleTheme(){
 }
 function applyTheme(){
   const saved=localStorage.getItem('theme');
-  if(saved==='light'){
-    document.documentElement.setAttribute('data-theme','light');
-    document.getElementById('themeIcon').innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  if(saved==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.getElementById('themeIcon').innerHTML='<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
   }
 }
 applyTheme();

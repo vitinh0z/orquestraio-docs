@@ -1,14 +1,20 @@
 ﻿<!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resiliência — Orquestraio Docs</title>
+<title>Resiliência | Orquestraio Docs</title>
+<meta name="description" content="Como o Orquestraio evita pagamentos duplicados com idempotencyKey e isola gateways com falha usando Circuit Breaker (Resilience4j).">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -16,17 +22,14 @@
   <div class="topnav-inner">
     <a href="https://orquestraio.com" class="topnav-logo">
       <div class="topnav-logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
       </div>
       <span class="topnav-logo-text">Orquestraio</span>
       <span class="topnav-version">v0.4</span>
     </a>
     <div class="topnav-right">
-      <a href="https://github.com/vitinh0z/orquestraio" class="topnav-icon-btn" target="_blank" rel="noopener" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </a>
       <button class="topnav-icon-btn" onclick="toggleTheme()" title="Alternar tema">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg aria-hidden="true" focusable="false" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </div>
@@ -34,32 +37,32 @@
 
 <aside class="sidebar">
   <div class="sidebar-section">
-    <div class="sidebar-section-label">Inicio</div>
-    <a href="index.html" class="sidebar-item">Introducao</a>
+    <div class="sidebar-section-label">Início</div>
+    <a href="index.html" class="sidebar-item">Introdução</a>
     <a href="quickstart.html" class="sidebar-item">Primeiros Passos</a>
-    <a href="autenticacao.html" class="sidebar-item">Autenticacao</a>
-    <a href="glossario.html" class="sidebar-item">Glossario</a>
+    <a href="autenticacao.html" class="sidebar-item">Autenticação</a>
+    <a href="glossario.html" class="sidebar-item">Glossário</a>
     <a href="changelog.html" class="sidebar-item">Changelog</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">API</div>
-    <a href="referencia-api.html" class="sidebar-item">Referencia da API</a>
+    <a href="referencia-api.html" class="sidebar-item">Referência da API</a>
     <a href="processar-pagamento.html" class="sidebar-item">Processar Pagamento</a>
-    <a href="metodos-pagamento.html" class="sidebar-item">Metodos de Pagamento</a>
+    <a href="metodos-pagamento.html" class="sidebar-item">Métodos de Pagamento</a>
     <a href="smartrouter.html" class="sidebar-item">SmartRouter</a>
     <a href="webhooks.html" class="sidebar-item">Webhooks</a>
-    <a href="erros-status.html" class="sidebar-item">Erros & Status</a>
+    <a href="erros-status.html" class="sidebar-item">Erros &amp; Status</a>
     <a href="rate-limiting.html" class="sidebar-item">Rate Limiting</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Funcionalidades</div>
-    <a href="resiliencia.html" class="sidebar-item active">Resiliencia</a>
-    <a href="seguranca.html" class="sidebar-item">Seguranca</a>
+    <a href="resiliencia.html" class="sidebar-item active">Resiliência</a>
+    <a href="seguranca.html" class="sidebar-item">Segurança</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Guias</div>
-    <a href="sandbox.html" class="sidebar-item">Sandbox & MOCK</a>
-    <a href=migracao.html class=sidebar-item>Guia de Migracao</a>
+    <a href="sandbox.html" class="sidebar-item">Sandbox &amp; MOCK</a>
+    <a href=migracao.html class=sidebar-item>Guia de Migração</a>
     <a href=recipes.html class=sidebar-item>Recipes</a>
   </div>
 </aside>
@@ -68,20 +71,22 @@
 <div class="subpage-toc"></div>
   <main class="main">
 
-    <div class="section-label">Funcionalidades</div>
-    <h1 class="section-title">Resiliência & Consistência</h1>
+    <header class="page-head">
+    <nav class="crumb" aria-label="Navegação estrutural (breadcrumb)"><a href="index.html">Documentação</a><span aria-hidden="true">/</span>Funcionalidades</nav>
+    <h1 class="section-title">Resiliência &amp; Consistência</h1>
     <div class="reading-time-badge">
-      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
       4 min de leitura
     </div>
-    <p class="section-desc">Idempotência e Circuit Breaker fazem parte do core do Orquestraio — não são opcionais. Esta página documenta ambos os mecanismos.</p>
+    </header>
+    <p class="section-desc">Idempotência e Circuit Breaker fazem parte do core do Orquestraio e não são opcionais. Esta página documenta os dois mecanismos.</p>
 
     <h2>Idempotência</h2>
     <p>O campo <code>idempotencyKey</code> garante que a mesma transação nunca seja processada duas vezes, mesmo com falhas de rede e múltiplas tentativas.</p>
 
     <div class="callout callout-code">
       <span class="callout-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="2"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="2"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>
       </span>
       <div class="callout-body">Typo corrigido na v0.4.0: <strong>idempotecyKey → idempotencyKey</strong>. Atualize suas requisições se estiver usando a v0.3.x.</div>
     </div>
@@ -117,7 +122,7 @@ sequenceDiagram
 
     <div class="callout callout-success">
       <span class="callout-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
       </span>
       <div class="callout-body"><strong>Boas práticas:</strong> Use UUID v4 gerado no backend, vinculado ao ID do pedido no seu sistema. Nunca reutilize a mesma chave para transações distintas.</div>
     </div>
@@ -150,22 +155,22 @@ stateDiagram-v2
     </div>
 
     <div class="callout callout-info" style="margin-top:1.5rem;display:block;">
-      <p style="margin:0;"><strong>CLOSED</strong> — Gateway funcionando normalmente. Todas as requisições são enviadas.</p>
-      <p style="margin:0.6rem 0 0;"><strong>OPEN</strong> — Gateway em falha. Requisições retornam erro imediatamente sem chamar o gateway.</p>
-      <p style="margin:0.6rem 0 0;"><strong>HALF_OPEN</strong> — Gateway em teste. Permite 3 chamadas para verificar se voltou ao normal.</p>
+      <p style="margin:0;"><strong>CLOSED:</strong> Gateway funcionando normalmente. Todas as requisições são enviadas.</p>
+      <p style="margin:0.6rem 0 0;"><strong>OPEN:</strong> Gateway em falha. Requisições retornam erro imediatamente sem chamar o gateway.</p>
+      <p style="margin:0.6rem 0 0;"><strong>HALF_OPEN:</strong> Gateway em teste. Permite 3 chamadas para verificar se voltou ao normal.</p>
     </div>
 
     <div class="callout callout-info" style="margin-top:1.5rem;">
       <span class="callout-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
       </span>
-      <div class="callout-body"><strong>Fallback automático:</strong> Se o gateway principal estiver OPEN, o SmartRouter tenta automaticamente um gateway alternativo compatível antes de retornar erro ao cliente.</div>
+      <div class="callout-body"><strong>Fallback automático:</strong> Se o gateway principal estiver OPEN, o SmartRouter tenta um gateway alternativo compatível antes de retornar erro ao cliente.</div>
     </div>
 
     <h3>Exemplo de Cenário Real</h3>
     <ol>
       <li>10 requisições enviadas para o Stripe</li>
-      <li>6 delas falham (timeout, 500, etc.) — <strong>60% de falha</strong></li>
+      <li>6 delas falham (timeout, 500, etc.): <strong>60% de falha</strong></li>
       <li>Circuit Breaker muda para OPEN</li>
       <li>Próximas requisições retornam erro imediatamente por 20 segundos</li>
       <li>Após 20s, muda para HALF_OPEN e permite 3 tentativas</li>
@@ -190,68 +195,50 @@ function toggleTheme(){
 }
 function applyTheme(){
   const saved=localStorage.getItem('theme');
-  if(saved==='light'){
-    document.documentElement.setAttribute('data-theme','light');
-    document.getElementById('themeIcon').innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  if(saved==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.getElementById('themeIcon').innerHTML='<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
   }
 }
 applyTheme();
+function tokenRgb(name){
+  const c=document.createElement('canvas');c.width=c.height=1;
+  const x=c.getContext('2d',{willReadFrequently:true});
+  x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  x.fillRect(0,0,1,1);const d=x.getImageData(0,0,1,1).data;
+  return 'rgb('+d[0]+','+d[1]+','+d[2]+')';
+}
+function mermaidVars(){
+  const t=tokenRgb;
+  return {
+    background:t('--color-paper'),primaryColor:t('--color-cotton'),primaryTextColor:t('--color-ink'),
+    primaryBorderColor:t('--color-muted'),lineColor:t('--color-ink-2'),secondaryColor:t('--color-paper-2'),
+    tertiaryColor:t('--color-paper-2'),edgeLabelBackground:t('--color-paper'),
+    noteBkgColor:t('--color-paper-2'),noteTextColor:t('--color-ink'),noteBorderColor:t('--color-rule-2'),
+    actorBkg:t('--color-cotton'),actorBorder:t('--color-muted'),actorTextColor:t('--color-ink'),actorLineColor:t('--color-rule-2'),
+    signalColor:t('--color-ink-2'),signalTextColor:t('--color-ink'),labelBoxBkgColor:t('--color-paper-2'),
+    labelBoxBorderColor:t('--color-rule-2'),labelTextColor:t('--color-ink'),loopTextColor:t('--color-ink'),
+    activationBkgColor:t('--color-paper-3'),activationBorderColor:t('--color-muted'),
+    stateBkg:t('--color-cotton'),stateLabelColor:t('--color-ink'),transitionColor:t('--color-ink-2'),transitionLabelColor:t('--color-ink'),
+    fontFamily:getComputedStyle(document.body).fontFamily,fontSize:'14px'
+  };
+}
 function initMermaid(){
   if(typeof mermaid==='undefined')return;
-  const isLight=document.documentElement.getAttribute('data-theme')==='light';
-  if(isLight){
-    mermaid.initialize({startOnLoad:false,theme:'default',securityLevel:'loose'});
-  } else {
-    mermaid.initialize({
-      startOnLoad:false,
-      theme:'base',
-      securityLevel:'loose',
-      themeVariables:{
-        background:'#07070a',
-        primaryColor:'#1a1030',
-        primaryTextColor:'#e2d9f3',
-        primaryBorderColor:'#6d28d9',
-        lineColor:'#8b5cf6',
-        secondaryColor:'#0f0a1e',
-        tertiaryColor:'#111118',
-        edgeLabelBackground:'#111118',
-        noteBkgColor:'#1a1030',
-        noteTextColor:'#c4b5fd',
-        noteBorderColor:'#6d28d9',
-        activationBkgColor:'#1a1030',
-        activationBorderColor:'#8b5cf6',
-        actorBkg:'#111118',
-        actorBorder:'#6d28d9',
-        actorTextColor:'#e2d9f3',
-        actorLineColor:'#4c1d95',
-        signalColor:'#a78bfa',
-        signalTextColor:'#e2d9f3',
-        labelBoxBkgColor:'#1a1030',
-        labelBoxBorderColor:'#6d28d9',
-        labelTextColor:'#c4b5fd',
-        loopTextColor:'#c4b5fd',
-        stateLabelColor:'#e2d9f3',
-        stateBkg:'#111118',
-        stateFont:'inherit',
-        fillType0:'#1a1030',
-        fillType1:'#0f0a1e',
-        transitionColor:'#8b5cf6',
-        transitionLabelColor:'#c4b5fd',
-        fontFamily:"'DM Sans',sans-serif",
-        fontSize:'14px'
-      }
-    });
-  }
+  mermaid.initialize({startOnLoad:false,theme:'base',securityLevel:'loose',themeVariables:mermaidVars()});
   document.querySelectorAll('.mermaid').forEach((el,i)=>{
-    if(!el.hasAttribute('data-processed')){
-      const id='mermaid-sv-'+i+'-'+Date.now();
-      mermaid.render(id,el.textContent.trim()).then(result=>{
-        el.innerHTML=result.svg;el.setAttribute('data-processed','true');
-      }).catch(err=>console.warn('Mermaid render error:',err));
-    }
+    if(!el.dataset.src)el.dataset.src=el.textContent.trim();
+    const id='mermaid-sv-'+i+'-'+Date.now();
+    mermaid.render(id,el.dataset.src).then(result=>{
+      el.innerHTML=result.svg;el.setAttribute('data-processed','true');
+    }).catch(err=>console.warn('Mermaid render error:',err));
   });
 }
-window.addEventListener('load',initMermaid);
+/* mermaid renders its own diagrams on window load with the default theme; configure it first, and redraw when the theme changes */
+if(typeof mermaid!=='undefined')mermaid.initialize({startOnLoad:false});
+document.querySelectorAll('.mermaid').forEach(el=>{if(!el.dataset.src)el.dataset.src=el.textContent.trim();});
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(initMermaid);
+(function(){const t=window.toggleTheme;window.toggleTheme=function(){t();initMermaid();};})();
 </script>
 
 

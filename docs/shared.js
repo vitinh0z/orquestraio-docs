@@ -1,45 +1,47 @@
 /* shared.js — CMD palette + prev/next + auto-anchors + TOC + mobile sidebar + helpful widget */
 (function(){
+/* a page that defines its own openCmd (the home) already handles Ctrl+K */
+const HAS_OWN_CMD=typeof window.openCmd==='function';
 
 /* ── CMD PALETTE DATA ────────────────────────────────────── */
 const CMD_ITEMS=[
-  {label:'Introducao',          href:'index.html',               group:'Inicio',      sub:'visao geral, hero'},
-  {label:'Primeiros Passos',    href:'quickstart.html',          group:'Inicio',      sub:'docker-compose, MOCK'},
-  {label:'Autenticacao',        href:'autenticacao.html',        group:'Inicio',      sub:'x-api-key, Oz_live_, Oz_test_'},
-  {label:'Glossario',           href:'glossario.html',           group:'Inicio',      sub:'tenant, smartrouter'},
-  {label:'Changelog',           href:'changelog.html',           group:'Inicio',      sub:'v0.4.0, v0.3.2'},
-  {label:'Referencia da API',   href:'referencia-api.html',      group:'API',         sub:'POST /v1/payments, schemas, tipos'},
+  {label:'Introdução',          href:'index.html',               group:'Início',      sub:'visão geral, hero'},
+  {label:'Primeiros Passos',    href:'quickstart.html',          group:'Início',      sub:'docker-compose, MOCK'},
+  {label:'Autenticação',        href:'autenticacao.html',        group:'Início',      sub:'x-api-key, Oz_live_, Oz_test_'},
+  {label:'Glossário',           href:'glossario.html',           group:'Início',      sub:'tenant, smartrouter'},
+  {label:'Changelog',           href:'changelog.html',           group:'Início',      sub:'v0.4.0, v0.3.2'},
+  {label:'Referência da API',   href:'referencia-api.html',      group:'API',         sub:'POST /v1/payments, schemas, tipos'},
   {label:'Processar Pagamento', href:'processar-pagamento.html', group:'API',         sub:'POST /v1/payments'},
-  {label:'Metodos de Pagamento',href:'metodos-pagamento.html',   group:'API',         sub:'pix, boleto, card_token'},
-  {label:'SmartRouter',         href:'smartrouter.html',         group:'API',         sub:'roteamento automatico'},
+  {label:'Métodos de Pagamento',href:'metodos-pagamento.html',   group:'API',         sub:'pix, boleto, card_token'},
+  {label:'SmartRouter',         href:'smartrouter.html',         group:'API',         sub:'roteamento automático'},
   {label:'Webhooks',            href:'webhooks.html',            group:'API',         sub:'HMAC, assinatura, eventos'},
   {label:'Erros & Status',      href:'erros-status.html',        group:'API',         sub:'400, 401, 403, 409, 429'},
   {label:'Rate Limiting',       href:'rate-limiting.html',       group:'API',         sub:'Bucket4j, Redis'},
-  {label:'Resiliencia',         href:'resiliencia.html',         group:'Funcionalidades', sub:'Idempotencia, Circuit Breaker'},
-  {label:'Seguranca',           href:'seguranca.html',           group:'Funcionalidades', sub:'AES-256, TLS, HMAC'},
+  {label:'Resiliência',         href:'resiliencia.html',         group:'Funcionalidades', sub:'Idempotência, Circuit Breaker'},
+  {label:'Segurança',           href:'seguranca.html',           group:'Funcionalidades', sub:'AES-256, TLS, HMAC'},
   {label:'Sandbox & MOCK',      href:'sandbox.html',             group:'Guias',       sub:'gateway fake, testes'},
-  {label:'Guia de Migracao',    href:'migracao.html',            group:'Guias',       sub:'Stripe, MercadoPago, diff, checklist'},
+  {label:'Guia de Migração',    href:'migracao.html',            group:'Guias',       sub:'Stripe, MercadoPago, diff, checklist'},
   {label:'Recipes',             href:'recipes.html',             group:'Guias',       sub:'e-commerce, SaaS, retry, webhook'},
 ];
 
 /* Page order for prev/next */
 const PAGE_ORDER=[
-  {href:'index.html',               label:'Introducao'},
+  {href:'index.html',               label:'Introdução'},
   {href:'quickstart.html',          label:'Primeiros Passos'},
-  {href:'autenticacao.html',        label:'Autenticacao'},
-  {href:'glossario.html',           label:'Glossario'},
+  {href:'autenticacao.html',        label:'Autenticação'},
+  {href:'glossario.html',           label:'Glossário'},
   {href:'changelog.html',           label:'Changelog'},
-  {href:'referencia-api.html',      label:'Referencia da API'},
+  {href:'referencia-api.html',      label:'Referência da API'},
   {href:'processar-pagamento.html', label:'Processar Pagamento'},
-  {href:'metodos-pagamento.html',   label:'Metodos de Pagamento'},
+  {href:'metodos-pagamento.html',   label:'Métodos de Pagamento'},
   {href:'smartrouter.html',         label:'SmartRouter'},
   {href:'webhooks.html',            label:'Webhooks'},
   {href:'erros-status.html',        label:'Erros & Status'},
   {href:'rate-limiting.html',       label:'Rate Limiting'},
-  {href:'resiliencia.html',         label:'Resiliencia'},
-  {href:'seguranca.html',           label:'Seguranca'},
+  {href:'resiliencia.html',         label:'Resiliência'},
+  {href:'seguranca.html',           label:'Segurança'},
   {href:'sandbox.html',             label:'Sandbox & MOCK'},
-  {href:'migracao.html',            label:'Guia de Migracao'},
+  {href:'migracao.html',            label:'Guia de Migração'},
   {href:'recipes.html',             label:'Recipes'},
 ];
 
@@ -48,7 +50,7 @@ const cmdHTML=`
 <div class="cmd-overlay" id="cmdOverlay" onclick="closeCmdIfBg(event)">
   <div class="cmd-modal">
     <div class="cmd-search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
       <input class="cmd-input" id="cmdInput" placeholder="Buscar secoes, endpoints, conceitos..." oninput="filterCmd(this.value)" onkeydown="handleCmdKey(event)">
       <span class="cmd-esc" onclick="closeCmd()">ESC</span>
     </div>
@@ -66,12 +68,18 @@ document.body.insertAdjacentHTML('afterbegin', cmdHTML);
 const topnavRight=document.querySelector('.topnav-right');
 if(topnavRight){
   const searchBtn=document.createElement('button');
-  searchBtn.className='topnav-icon-btn topnav-search-btn';
+  searchBtn.className='header-search topnav-search-btn';
   searchBtn.title='Buscar (Ctrl+K)';
-  searchBtn.onclick=openCmd;
-  searchBtn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>`;
+  searchBtn.onclick=function(){window.openCmd();};
+  searchBtn.innerHTML=`<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Buscar docs…</span><kbd>⌘K</kbd>`;
   topnavRight.insertBefore(searchBtn,topnavRight.firstChild);
 }
+
+/* ── TABLES: each cell carries its column name, for the phone layout ── */
+document.querySelectorAll('.doc-table,.compare-table').forEach(t=>{
+  const heads=Array.from(t.querySelectorAll('thead th')).map(th=>th.textContent.trim());
+  t.querySelectorAll('tbody tr').forEach(tr=>Array.from(tr.children).forEach((td,i)=>{if(heads[i])td.setAttribute('data-label',heads[i]);}));
+});
 
 /* ── INJECT MOBILE SIDEBAR TOGGLE ───────────────────────── */
 const sidebar=document.querySelector('.sidebar');
@@ -79,16 +87,16 @@ if(sidebar && topnavRight){
   /* overlay */
   const overlay=document.createElement('div');
   overlay.id='sidebarOverlay';
-  overlay.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(3px);z-index:399;';
-  overlay.onclick=closeSidebar;
+  overlay.style.cssText='display:none;position:fixed;inset:0;background:var(--scrim);z-index:399;';
+  overlay.onclick=function(){window.closeSidebar();};
   document.body.appendChild(overlay);
 
   /* hamburger button */
   const ham=document.createElement('button');
   ham.className='topnav-icon-btn topnav-hamburger';
   ham.title='Menu';
-  ham.innerHTML=`<svg id="hamIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`;
-  ham.onclick=toggleSidebar;
+  ham.innerHTML=`<svg aria-hidden="true" focusable="false" id="hamIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`;
+  ham.onclick=function(){window.toggleSidebar();};
   topnavRight.appendChild(ham);
 
   /* style: only show ham on small screens */
@@ -118,13 +126,15 @@ window.closeSidebar=function(){
 };
 
 /* ── CMD LOGIC ───────────────────────────────────────────── */
+const fold=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+CMD_ITEMS.forEach(i=>{i.fl=fold(i.label);i.fs=fold(i.sub);i.fg=fold(i.group);});
 let fuse,focusedIdx=0,filteredItems=[...CMD_ITEMS];
 if(typeof Fuse!=='undefined'){
-  fuse=new Fuse(CMD_ITEMS,{keys:['label','sub','group'],threshold:0.4});
+  fuse=new Fuse(CMD_ITEMS,{keys:['fl','fs','fg'],threshold:0.4});
 }
 function renderCmd(q){
   q=(q||'').trim();
-  filteredItems=q?(fuse?fuse.search(q).map(r=>r.item):CMD_ITEMS.filter(i=>i.label.toLowerCase().includes(q.toLowerCase()))):CMD_ITEMS;
+  filteredItems=q?(fuse?fuse.search(fold(q)).map(r=>r.item):CMD_ITEMS.filter(i=>(i.fl+' '+i.fs+' '+i.fg).includes(fold(q)))):CMD_ITEMS;
   focusedIdx=0;
   const groups={};
   filteredItems.forEach(item=>{if(!groups[item.group])groups[item.group]=[];groups[item.group].push(item);});
@@ -159,7 +169,7 @@ window.handleCmdKey=function(e){
   items.forEach((el,i)=>el.classList.toggle('focused',i===focusedIdx));
   if(items[focusedIdx])items[focusedIdx].scrollIntoView({block:'nearest'});
 };
-document.addEventListener('keydown',e=>{
+if(!HAS_OWN_CMD)document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();
     document.getElementById('cmdOverlay').classList.contains('open')?closeCmd():openCmd();}
   if(e.key==='Escape'&&document.getElementById('cmdOverlay').classList.contains('open'))closeCmd();
@@ -209,7 +219,7 @@ if(tocEl&&main){
     headings.forEach(h=>{
       const isH3=h.tagName==='H3';
       const label=h.textContent.replace('#','').trim();
-      tocHTML+=`<a class="toc-item${isH3?' toc-item-sub':''}" href="#${h.id}" style="${isH3?'padding-left:1rem;':''}">${label}</a>`;
+      tocHTML+=`<a class="toc-item${isH3?' toc-item-sub':''}" href="#${h.id}" title="${label}" style="${isH3?'padding-left:1rem;':''}">${label}</a>`;
     });
     tocEl.innerHTML=tocHTML;
 
@@ -237,12 +247,12 @@ if(currentIdx!==-1&&main){
   nav.className='page-nav';
   nav.innerHTML=`
     ${prev?`<a href="${prev.href}" class="page-nav-btn page-nav-prev">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
       <span><span class="page-nav-label">Anterior</span><span class="page-nav-title">${prev.label}</span></span>
     </a>`:'<span></span>'}
     ${next?`<a href="${next.href}" class="page-nav-btn page-nav-next">
       <span><span class="page-nav-label">Proximo</span><span class="page-nav-title">${next.label}</span></span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
     </a>`:'<span></span>'}
   `;
   main.appendChild(nav);
@@ -256,15 +266,14 @@ if(main){
     <span class="helpful-label">Esta página foi útil?</span>
     <div class="helpful-btns">
       <button class="helpful-btn yes" onclick="voteHelpful(this,true)">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
         Sim
       </button>
       <button class="helpful-btn no" onclick="voteHelpful(this,false)">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>
         Não
       </button>
     </div>
-    <span class="helpful-github">Encontrou um erro? <a href="https://github.com/vitinh0z/orquestraio/issues" target="_blank" rel="noopener">Abrir issue →</a></span>
   `;
   /* insert before page-nav if exists, else append */
   const pageNav=main.querySelector('.page-nav');
