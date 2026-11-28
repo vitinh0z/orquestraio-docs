@@ -1,13 +1,19 @@
 ﻿<!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Processar Pagamento — Orquestraio Docs</title>
+<title>Processar Pagamento | Orquestraio Docs</title>
+<meta name="description" content="Cria uma transação via POST /v1/payments e a roteia para o gateway escolhido com base na moeda e no método de pagamento.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -15,17 +21,14 @@
   <div class="topnav-inner">
     <a href="https://orquestraio.com" class="topnav-logo">
       <div class="topnav-logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
       </div>
       <span class="topnav-logo-text">Orquestraio</span>
       <span class="topnav-version">v0.4</span>
     </a>
     <div class="topnav-right">
-      <a href="https://github.com/vitinh0z/orquestraio" class="topnav-icon-btn" target="_blank" rel="noopener" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </a>
       <button class="topnav-icon-btn" onclick="toggleTheme()" title="Alternar tema">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg aria-hidden="true" focusable="false" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </div>
@@ -33,32 +36,32 @@
 
 <aside class="sidebar">
   <div class="sidebar-section">
-    <div class="sidebar-section-label">Inicio</div>
-    <a href="index.html" class="sidebar-item">Introducao</a>
+    <div class="sidebar-section-label">Início</div>
+    <a href="index.html" class="sidebar-item">Introdução</a>
     <a href="quickstart.html" class="sidebar-item">Primeiros Passos</a>
-    <a href="autenticacao.html" class="sidebar-item">Autenticacao</a>
-    <a href="glossario.html" class="sidebar-item">Glossario</a>
+    <a href="autenticacao.html" class="sidebar-item">Autenticação</a>
+    <a href="glossario.html" class="sidebar-item">Glossário</a>
     <a href="changelog.html" class="sidebar-item">Changelog</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">API</div>
-    <a href="referencia-api.html" class="sidebar-item">Referencia da API</a>
+    <a href="referencia-api.html" class="sidebar-item">Referência da API</a>
     <a href="processar-pagamento.html" class="sidebar-item active">Processar Pagamento</a>
-    <a href="metodos-pagamento.html" class="sidebar-item">Metodos de Pagamento</a>
+    <a href="metodos-pagamento.html" class="sidebar-item">Métodos de Pagamento</a>
     <a href="smartrouter.html" class="sidebar-item">SmartRouter</a>
     <a href="webhooks.html" class="sidebar-item">Webhooks</a>
-    <a href="erros-status.html" class="sidebar-item">Erros & Status</a>
+    <a href="erros-status.html" class="sidebar-item">Erros &amp; Status</a>
     <a href="rate-limiting.html" class="sidebar-item">Rate Limiting</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Funcionalidades</div>
-    <a href="resiliencia.html" class="sidebar-item">Resiliencia</a>
-    <a href="seguranca.html" class="sidebar-item">Seguranca</a>
+    <a href="resiliencia.html" class="sidebar-item">Resiliência</a>
+    <a href="seguranca.html" class="sidebar-item">Segurança</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Guias</div>
-    <a href="sandbox.html" class="sidebar-item">Sandbox & MOCK</a>
-    <a href=migracao.html class=sidebar-item>Guia de Migracao</a>
+    <a href="sandbox.html" class="sidebar-item">Sandbox &amp; MOCK</a>
+    <a href=migracao.html class=sidebar-item>Guia de Migração</a>
     <a href=recipes.html class=sidebar-item>Recipes</a>
   </div>
 </aside>
@@ -67,13 +70,16 @@
 <div class="subpage-toc"></div>
   <main class="main">
 
-    <div class="section-label">API</div>
-    <h1 class="section-title">Processar Pagamento <span class="tag tag-green">Novo</span></h1>
+    <header class="page-head">
+    <nav class="crumb" aria-label="Navegação estrutural (breadcrumb)"><a href="index.html">Documentação</a><span aria-hidden="true">/</span>API</nav>
+    <h1 class="section-title">Processar Pagamento</h1>
+    <div class="page-tag"><span class="tag tag-green">Novo</span></div>
     <div class="reading-time-badge">
-      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
       5 min de leitura
     </div>
-    <p class="section-desc">Cria uma transação e roteia automaticamente para o gateway ideal com base na moeda e método de pagamento. O endpoint é protegido pelo filtro <code>ApiKeyAuthFilter</code> e toda lógica de negócio é orquestrada pelo <code>ProcessPaymentUseCase</code>.</p>
+    </header>
+    <p class="section-desc">Cria uma transação e roteia automaticamente para o gateway escolhido com base na moeda e no método de pagamento. O endpoint é protegido pelo filtro <code>ApiKeyAuthFilter</code> e toda lógica de negócio é orquestrada pelo <code>ProcessPaymentUseCase</code>.</p>
 
     <div class="endpoint-card">
       <div class="endpoint-header">
@@ -86,16 +92,16 @@
     <h2>Parâmetros do Payload (PaymentRequestDTO)</h2>
     <p style="margin-bottom:1rem;color:var(--text-2);">Todos os campos anotados com <code>@NotNull</code> ou <code>@NotBlank</code> são obrigatórios. A ausência de qualquer um deles resulta em <code>400 Bad Request</code> via <code>MethodArgumentNotValidException</code>.</p>
     <div class="params-table">
-      <div class="params-head"><span>Campo</span><span>Req.</span><span>Descricao</span></div>
+      <div class="params-head"><span>Campo</span><span>Req.</span><span>Descrição</span></div>
       <div class="param-row">
         <span class="param-name">idempotencyKey</span>
         <span class="param-req">sim</span>
-        <span class="param-desc">Anotado com <code>@NotBlank</code>. Identificador único por transação — use UUID v4 vinculado ao ID do pedido no seu sistema. O backend armazena o hash deste valor para detectar reenvios duplicados.</span>
+        <span class="param-desc">Anotado com <code>@NotBlank</code>. Identificador único por transação. Use UUID v4 vinculado ao ID do pedido no seu sistema. O backend armazena o hash deste valor para detectar reenvios duplicados.</span>
       </div>
       <div class="param-row">
         <span class="param-name">amount</span>
         <span class="param-req">sim</span>
-        <span class="param-desc">Anotado com <code>@NotNull</code> e <code>@DecimalMin("0.01")</code>. Valor em <code>BigDecimal</code>. Mínimo: <code>0.01</code>. Envie sem arredondamento — o gateway recebe o valor exato.</span>
+        <span class="param-desc">Anotado com <code>@NotNull</code> e <code>@DecimalMin("0.01")</code>. Valor em <code>BigDecimal</code>. Mínimo: <code>0.01</code>. Envie sem arredondamento: o gateway recebe o valor exato.</span>
       </div>
       <div class="param-row">
         <span class="param-name">currency</span>
@@ -105,7 +111,7 @@
       <div class="param-row">
         <span class="param-name">paymentMethodRequest</span>
         <span class="param-req">sim</span>
-        <span class="param-desc">Anotado com <code>@NotNull @Valid</code>. Objeto com: <code>type</code> (<code>pix</code>, <code>boleto</code>, <code>card_token</code>) obrigatório; e <code>token</code> — obrigatório apenas quando <code>type</code> é <code>card_token</code>, nulo para Pix e boleto.</span>
+        <span class="param-desc">Anotado com <code>@NotNull @Valid</code>. Objeto com: <code>type</code> (<code>pix</code>, <code>boleto</code>, <code>card_token</code>) obrigatório; e <code>token</code>, obrigatório apenas quando <code>type</code> é <code>card_token</code>, nulo para Pix e boleto.</span>
       </div>
       <div class="param-row">
         <span class="param-name">customer</span>
@@ -115,18 +121,18 @@
       <div class="param-row">
         <span class="param-name">metadata.gateway</span>
         <span class="param-opt">não</span>
-        <span class="param-desc">Força um gateway específico: <code>STRIPE</code>, <code>MERCADO_PAGO</code>, <code>PAYPAL</code>, <code>MOCK</code>. Quando presente, o <code>SmartRouter</code> é bypassed e o gateway indicado é usado diretamente.</span>
+        <span class="param-desc">Força um gateway específico: <code>STRIPE</code>, <code>MERCADO_PAGO</code>, <code>PAYPAL</code>, <code>MOCK</code>. Quando presente, o <code>SmartRouter</code> é ignorado e o gateway indicado é usado diretamente.</span>
       </div>
     </div>
 
     <div class="callout callout-info" style="margin-top:1.5rem;">
       <strong>Idempotência</strong><br>
-      O <code>ProcessPaymentUseCase</code> verifica o <code>idempotencyKey</code> antes de criar qualquer transação. Se uma entrada com o mesmo key já existir no banco e estiver com status <code>PROCESSING</code>, a API retorna <code>409 Conflict</code> imediatamente. Se já estiver <code>APPROVED</code> ou <code>FAILED</code>, o payload da transação original é retornado com <code>200 OK</code> — garantindo exatamente-uma-vez semântica (at-most-once delivery) sem cobranças duplicadas.
+      O <code>ProcessPaymentUseCase</code> verifica o <code>idempotencyKey</code> antes de criar qualquer transação. Se uma entrada com o mesmo key já existir no banco e estiver com status <code>PROCESSING</code>, a API retorna <code>409 Conflict</code> imediatamente. Se já estiver <code>APPROVED</code> ou <code>FAILED</code>, o payload da transação original é retornado com <code>200 OK</code>, garantindo exatamente-uma-vez semântica (at-most-once delivery) sem cobranças duplicadas.
     </div>
 
     <div class="callout" style="margin-top:1rem;">
       <strong>SmartRouter</strong><br>
-      Quando <code>metadata.gateway</code> não é fornecido, o <code>SmartRouter</code> seleciona o gateway com base na <code>currency</code> e no <code>type</code> do método de pagamento. Exemplo: <code>BRL</code> + <code>pix</code> → <code>MERCADO_PAGO</code>; <code>USD</code> + <code>card_token</code> → <code>STRIPE</code>. A seleção considera também a saúde dos gateways (circuit breaker) — se o gateway primário estiver degradado, o roteamento é feito para o secundário automaticamente.
+      Quando <code>metadata.gateway</code> não é fornecido, o <code>SmartRouter</code> seleciona o gateway com base na <code>currency</code> e no <code>type</code> do método de pagamento. Exemplo: <code>BRL</code> + <code>pix</code> → <code>MERCADO_PAGO</code>; <code>USD</code> + <code>card_token</code> → <code>STRIPE</code>. A seleção considera também a saúde dos gateways (circuit breaker): se o gateway primário estiver degradado, o roteamento é feito para o secundário automaticamente.
     </div>
 
     <h2>Exemplo de Requisição</h2>
@@ -143,7 +149,7 @@
         </div>
       </div>
       <div class="codeblock-body">
-<div class="tab-pane active" id="pay-curl"><span class="t-method">curl</span> <span class="t-flag">-X</span> POST https://api.orquestraio.com<span class="t-url">/v1/payments</span> <span class="t-punct">\</span>
+<pre class="tab-pane active" id="pay-curl"><span class="t-method">curl</span> <span class="t-flag">-X</span> POST https://api.orquestraio.com<span class="t-url">/v1/payments</span> <span class="t-punct">\</span>
   <span class="t-flag">-H</span> <span class="t-str">"x-api-key: Oz_live_sk_abc123def456"</span> <span class="t-punct">\</span>
   <span class="t-flag">-H</span> <span class="t-str">"Content-Type: application/json"</span> <span class="t-punct">\</span>
   <span class="t-flag">-d</span> <span class="t-str">'{
@@ -159,8 +165,8 @@
     "email": "joao.silva@exemplo.com.br",
     "document": "123.456.789-09"
   }
-}'</span></div>
-<div class="tab-pane" id="pay-js"><span class="t-key">const</span> res = <span class="t-key">await</span> fetch(<span class="t-str">'https://api.orquestraio.com/v1/payments'</span>, {
+}'</span></pre>
+<pre class="tab-pane" id="pay-js"><span class="t-key">const</span> res = <span class="t-key">await</span> fetch(<span class="t-str">'https://api.orquestraio.com/v1/payments'</span>, {
   method: <span class="t-str">'POST'</span>,
   headers: {
     <span class="t-str">'x-api-key'</span>: process.env.ORQUESTRAIO_API_KEY,
@@ -186,8 +192,8 @@
   <span class="t-key">const</span> err = <span class="t-key">await</span> res.json();
   console.error(<span class="t-str">`Erro ${err.status}: ${err.message}`</span>);
 }
-<span class="t-key">const</span> payment = <span class="t-key">await</span> res.json();</div>
-<div class="tab-pane" id="pay-py">import requests, uuid, os
+<span class="t-key">const</span> payment = <span class="t-key">await</span> res.json();</pre>
+<pre class="tab-pane" id="pay-py">import requests, uuid, os
 
 res = requests.post(
     <span class="t-str">"https://api.orquestraio.com/v1/payments"</span>,
@@ -212,8 +218,8 @@ res = requests.post(
     timeout=30
 )
 res.raise_for_status()
-payment = res.json()</div>
-<div class="tab-pane" id="pay-json"><span class="t-comment">// Pagamento por cartão com gateway forçado</span>
+payment = res.json()</pre>
+<pre class="tab-pane" id="pay-json"><span class="t-comment">// Pagamento por cartão com gateway forçado</span>
 <span class="t-punct">{</span>
   <span class="t-key">"idempotencyKey"</span><span class="t-punct">:</span> <span class="t-str">"550e8400-e29b-41d4-a716-446655440000"</span><span class="t-punct">,</span>
   <span class="t-key">"amount"</span><span class="t-punct">:</span> <span class="t-num">349.99</span><span class="t-punct">,</span>
@@ -230,18 +236,18 @@ payment = res.json()</div>
   <span class="t-key">"metadata"</span><span class="t-punct">:</span> <span class="t-punct">{</span>
     <span class="t-key">"gateway"</span><span class="t-punct">:</span> <span class="t-str">"STRIPE"</span>  <span class="t-comment">// bypass do SmartRouter</span>
   <span class="t-punct">}</span>
-<span class="t-punct">}</span></div>
+<span class="t-punct">}</span></pre>
       </div>
     </div>
 
     <h2>Resposta de Sucesso</h2>
     <div class="codeblock">
       <div class="codeblock-header">
-        <div class="lang-tabs"><button class="lang-tab active">JSON <span class="tag tag-green" style="font-size:0.55rem;margin-left:4px;">201 Created</span></button></div>
+        <div class="lang-tabs"><button class="lang-tab active">JSON <span class="tag tag-green" style="font-size:0.8125rem;margin-left:4px;">201 Created</span></button></div>
         <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
       </div>
       <div class="codeblock-body">
-<div class="tab-pane active"><span class="t-punct">{</span>
+<pre class="tab-pane active"><span class="t-punct">{</span>
   <span class="t-key">"paymentId"</span><span class="t-punct">:</span> <span class="t-str">"550e8400-e29b-41d4-a716-446655440000"</span><span class="t-punct">,</span>
   <span class="t-key">"status"</span><span class="t-punct">:</span> <span class="t-str">"APPROVED"</span><span class="t-punct">,</span>
   <span class="t-key">"amount"</span><span class="t-punct">:</span> <span class="t-num">197.90</span><span class="t-punct">,</span>
@@ -251,7 +257,7 @@ payment = res.json()</div>
     <span class="t-key">"transactionId"</span><span class="t-punct">:</span> <span class="t-str">"00020126580014br.gov.bcb.pix0136a867e..."</span>
   <span class="t-punct">},</span>
   <span class="t-key">"createdAt"</span><span class="t-punct">:</span> <span class="t-str">"2026-02-21T15:30:00Z"</span>
-<span class="t-punct">}</span></div>
+<span class="t-punct">}</span></pre>
       </div>
     </div>
 
@@ -271,9 +277,9 @@ function toggleTheme(){
 }
 function applyTheme(){
   const saved=localStorage.getItem('theme');
-  if(saved==='light'){
-    document.documentElement.setAttribute('data-theme','light');
-    document.getElementById('themeIcon').innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  if(saved==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.getElementById('themeIcon').innerHTML='<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
   }
 }
 applyTheme();

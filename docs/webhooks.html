@@ -1,13 +1,19 @@
 ﻿<!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Webhooks — Orquestraio Docs</title>
+<title>Webhooks | Orquestraio Docs</title>
+<meta name="description" content="O Orquestraio notifica seu backend de forma assíncrona quando o status de um pagamento muda, com payload normalizado e assinatura HMAC-SHA256.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -15,17 +21,14 @@
   <div class="topnav-inner">
     <a href="https://orquestraio.com" class="topnav-logo">
       <div class="topnav-logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
       </div>
       <span class="topnav-logo-text">Orquestraio</span>
       <span class="topnav-version">v0.4</span>
     </a>
     <div class="topnav-right">
-      <a href="https://github.com/vitinh0z/orquestraio" class="topnav-icon-btn" target="_blank" rel="noopener" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </a>
       <button class="topnav-icon-btn" onclick="toggleTheme()" title="Alternar tema">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg aria-hidden="true" focusable="false" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </div>
@@ -33,18 +36,18 @@
 
 <aside class="sidebar">
   <div class="sidebar-section">
-    <div class="sidebar-section-label">Inicio</div>
-    <a href="index.html" class="sidebar-item">Introducao</a>
+    <div class="sidebar-section-label">Início</div>
+    <a href="index.html" class="sidebar-item">Introdução</a>
     <a href="quickstart.html" class="sidebar-item">Primeiros Passos</a>
-    <a href="autenticacao.html" class="sidebar-item">Autenticacao</a>
-    <a href="glossario.html" class="sidebar-item">Glossario</a>
+    <a href="autenticacao.html" class="sidebar-item">Autenticação</a>
+    <a href="glossario.html" class="sidebar-item">Glossário</a>
     <a href="changelog.html" class="sidebar-item">Changelog</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">API</div>
-    <a href="referencia-api.html" class="sidebar-item">Referencia da API</a>
+    <a href="referencia-api.html" class="sidebar-item">Referência da API</a>
     <a href="processar-pagamento.html" class="sidebar-item">Processar Pagamento</a>
-    <a href="metodos-pagamento.html" class="sidebar-item">Metodos de Pagamento</a>
+    <a href="metodos-pagamento.html" class="sidebar-item">Métodos de Pagamento</a>
     <a href="smartrouter.html" class="sidebar-item">SmartRouter</a>
     <a href="webhooks.html" class="sidebar-item active">Webhooks</a>
     <a href="erros-status.html" class="sidebar-item">Erros &amp; Status</a>
@@ -52,13 +55,13 @@
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Funcionalidades</div>
-    <a href="resiliencia.html" class="sidebar-item">Resiliencia</a>
-    <a href="seguranca.html" class="sidebar-item">Seguranca</a>
+    <a href="resiliencia.html" class="sidebar-item">Resiliência</a>
+    <a href="seguranca.html" class="sidebar-item">Segurança</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Guias</div>
     <a href="sandbox.html" class="sidebar-item">Sandbox &amp; MOCK</a>
-    <a href=migracao.html class=sidebar-item>Guia de Migracao</a>
+    <a href=migracao.html class=sidebar-item>Guia de Migração</a>
     <a href=recipes.html class=sidebar-item>Recipes</a>
   </div>
 </aside>
@@ -67,19 +70,21 @@
 <div class="subpage-toc"></div>
   <main class="main">
 
-    <div class="section-label">API</div>
+    <header class="page-head">
+    <nav class="crumb" aria-label="Navegação estrutural (breadcrumb)"><a href="index.html">Documentação</a><span aria-hidden="true">/</span>API</nav>
     <h1 class="section-title">Webhooks</h1>
     <div class="reading-time-badge">
-      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
       5 min de leitura
     </div>
-    <p class="section-desc">O Orquestraio notifica seu backend de forma assíncrona quando o status de um pagamento muda — essencial para PIX e Boleto.</p>
+    </header>
+    <p class="section-desc">O Orquestraio notifica seu backend de forma assíncrona quando o status de um pagamento muda (essencial para PIX e Boleto).</p>
 
     <div class="callout callout-info">
       <span class="callout-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
       </span>
-      <div class="callout-body"><strong>Normalizacao automatica:</strong> Independente do gateway (Stripe, MercadoPago, PayPal), todos os webhooks chegam no mesmo formato. Você implementa uma vez — o Orquestraio traduz o resto.</div>
+      <div class="callout-body"><strong>Normalização automática:</strong> Independentemente do gateway (Stripe, Mercado Pago, PayPal), todos os webhooks chegam no mesmo formato. Você implementa um único handler e o Orquestraio converte o formato de cada gateway.</div>
     </div>
 
     <h2 id="payload">Payload Normalizado</h2>
@@ -89,7 +94,7 @@
         <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
       </div>
       <div class="codeblock-body">
-<div class="tab-pane active"><span class="t-comment">// POST para a URL configurada no seu tenant</span>
+<pre class="tab-pane active"><span class="t-comment">// POST para a URL configurada no seu tenant</span>
 <span class="t-comment">// Header: X-Orquestraio-Signature: sha256=a1b2c3d4...</span>
 <span class="t-punct">{</span>
   <span class="t-key">"event"</span><span class="t-punct">:</span> <span class="t-str">"payment.status_changed"</span><span class="t-punct">,</span>
@@ -99,7 +104,7 @@
   <span class="t-key">"currency"</span><span class="t-punct">:</span> <span class="t-str">"BRL"</span><span class="t-punct">,</span>
   <span class="t-key">"provider"</span><span class="t-punct">:</span> <span class="t-str">"MERCADO_PAGO"</span><span class="t-punct">,</span>
   <span class="t-key">"timestamp"</span><span class="t-punct">:</span> <span class="t-str">"2026-02-21T15:31:45Z"</span>
-<span class="t-punct">}</span></div>
+<span class="t-punct">}</span></pre>
       </div>
     </div>
 
@@ -108,7 +113,7 @@
 
     <div class="callout callout-danger">
       <span class="callout-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       </span>
       <div class="callout-body">
         <strong>Verificação obrigatória em produção.</strong> Sem verificar a assinatura, qualquer pessoa que conheça a URL do seu endpoint pode enviar eventos falsos e acionar lógica crítica de negócio (liberar pedidos, creditar saldo, etc.). Nunca processe um webhook sem validar o header <code>X-Orquestraio-Signature</code>.
@@ -131,7 +136,7 @@
         <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
       </div>
       <div class="codeblock-body">
-<div class="tab-pane active" id="sig-js"><span class="t-key">const</span> crypto = require(<span class="t-str">'crypto'</span>);
+<pre class="tab-pane active" id="sig-js"><span class="t-key">const</span> crypto = require(<span class="t-str">'crypto'</span>);
 
 <span class="t-key">function</span> verifySignature(rawBody, signatureHeader, secret) {
   <span class="t-key">const</span> expected = <span class="t-str">'sha256='</span> + crypto
@@ -151,8 +156,8 @@ app.post(<span class="t-str">'/webhooks/orquestraio'</span>, express.raw({type: 
   <span class="t-key">const</span> event = JSON.parse(req.body.toString());
   <span class="t-key">if</span> (event.event === <span class="t-str">'payment.approved'</span>) fulfillOrder(event.paymentId);
   res.status(<span class="t-num">200</span>).json({ received: <span class="t-bool">true</span> });
-});</div>
-<div class="tab-pane" id="sig-py">import hmac, hashlib, os
+});</pre>
+<pre class="tab-pane" id="sig-py">import hmac, hashlib, os
 from flask import request, jsonify, abort
 
 <span class="t-key">def</span> verify_signature(raw_body: bytes, sig_header: str, secret: str) -> bool:
@@ -172,8 +177,8 @@ from flask import request, jsonify, abort
     event = request.json
     <span class="t-key">if</span> event[<span class="t-str">'event'</span>] == <span class="t-str">'payment.approved'</span>:
         fulfill_order(event[<span class="t-str">'paymentId'</span>])
-    <span class="t-key">return</span> jsonify({<span class="t-str">'received'</span>: <span class="t-bool">True</span>}), <span class="t-num">200</span></div>
-<div class="tab-pane" id="sig-go">import (
+    <span class="t-key">return</span> jsonify({<span class="t-str">'received'</span>: <span class="t-bool">True</span>}), <span class="t-num">200</span></pre>
+<pre class="tab-pane" id="sig-go">import (
     "crypto/hmac"
     "crypto/sha256"
     "crypto/subtle"
@@ -200,15 +205,15 @@ func webhookHandler(w http.ResponseWriter, r *http.Request) {
     }
     // processar evento...
     w.WriteHeader(http.StatusOK)
-}</div>
+}</pre>
       </div>
     </div>
 
     <div class="callout callout-warning">
       <span class="callout-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       </span>
-      <div class="callout-body"><strong>Use o body bruto, antes do parse.</strong> Parsear o JSON antes de calcular o HMAC (ex: re-serializar com <code>JSON.stringify</code>) pode alterar a ordem das chaves e invalidar a assinatura. Sempre compute o HMAC sobre o body como bytes recebidos pelo servidor.</div>
+      <div class="callout-body"><strong>Use o body bruto, antes do parse.</strong> Parsear o JSON antes de calcular o HMAC (ex.: re-serializar com <code>JSON.stringify</code>) pode alterar a ordem das chaves e invalidar a assinatura. Sempre compute o HMAC sobre o body como bytes recebidos pelo servidor.</div>
     </div>
 
     <h2 id="implementacao">Implementação Básica</h2>
@@ -222,29 +227,29 @@ func webhookHandler(w http.ResponseWriter, r *http.Request) {
         <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
       </div>
       <div class="codeblock-body">
-<div class="tab-pane active" id="wh-js"><span class="t-comment">// Responda 200 em ate 5s ou o Orquestraio retentara</span>
+<pre class="tab-pane active" id="wh-js"><span class="t-comment">// Responda 200 em até 5s ou o Orquestraio retentara</span>
 app.post(<span class="t-str">'/webhooks/orquestraio'</span>, (req, res) => {
   <span class="t-key">const</span> { event, paymentId, status } = req.body;
-  <span class="t-key">if</span> (event === <span class="t-str">'payment.status_changed'</span> && status === <span class="t-str">'APPROVED'</span>) {
+  <span class="t-key">if</span> (event === <span class="t-str">'payment.status_changed'</span> &amp;&amp; status === <span class="t-str">'APPROVED'</span>) {
     fulfillOrder(paymentId);
   }
   res.status(<span class="t-num">200</span>).json({ received: <span class="t-bool">true</span> });
-});</div>
-<div class="tab-pane" id="wh-py">@app.route(<span class="t-str">'/webhooks/orquestraio'</span>, methods=[<span class="t-str">'POST'</span>])
+});</pre>
+<pre class="tab-pane" id="wh-py">@app.route(<span class="t-str">'/webhooks/orquestraio'</span>, methods=[<span class="t-str">'POST'</span>])
 def webhook():
     data = request.json
     <span class="t-key">if</span> data[<span class="t-str">'event'</span>] == <span class="t-str">'payment.status_changed'</span>:
         <span class="t-key">if</span> data[<span class="t-str">'status'</span>] == <span class="t-str">'APPROVED'</span>:
             fulfill_order(data[<span class="t-str">'paymentId'</span>])
-    <span class="t-key">return</span> jsonify({<span class="t-str">'received'</span>: <span class="t-bool">True</span>}), <span class="t-num">200</span></div>
-<div class="tab-pane" id="wh-go2">func webhookHandler(w http.ResponseWriter, r *http.Request) {
+    <span class="t-key">return</span> jsonify({<span class="t-str">'received'</span>: <span class="t-bool">True</span>}), <span class="t-num">200</span></pre>
+<pre class="tab-pane" id="wh-go2">func webhookHandler(w http.ResponseWriter, r *http.Request) {
     var evt WebhookEvent
-    json.NewDecoder(r.Body).Decode(&evt)
+    json.NewDecoder(r.Body).Decode(&amp;evt)
     <span class="t-key">if</span> evt.Status == <span class="t-str">"APPROVED"</span> {
         fulfillOrder(evt.PaymentID)
     }
     w.WriteHeader(http.StatusOK)
-}</div>
+}</pre>
       </div>
     </div>
 
@@ -261,7 +266,7 @@ def webhook():
 
     <div class="callout callout-warning">
       <span class="callout-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       </span>
       <div class="callout-body"><strong>Timeout e retry:</strong> Seu endpoint deve responder <code>200 OK</code> em até 5 segundos. Se falhar, o Orquestraio tentará novamente com backoff exponencial (1min, 5min, 15min, 1h). Implemente idempotência no seu handler usando <code>paymentId</code> como chave.</div>
     </div>
@@ -282,9 +287,9 @@ function toggleTheme(){
 }
 function applyTheme(){
   const saved=localStorage.getItem('theme');
-  if(saved==='light'){
-    document.documentElement.setAttribute('data-theme','light');
-    document.getElementById('themeIcon').innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  if(saved==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.getElementById('themeIcon').innerHTML='<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
   }
 }
 applyTheme();

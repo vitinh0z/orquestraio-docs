@@ -1,13 +1,19 @@
 ﻿<!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Autenticação — Orquestraio Docs</title>
+<title>Autenticação | Orquestraio Docs</title>
+<meta name="description" content="Todas as requisições exigem o header x-api-key do tenant; sem header válido, a API retorna 401 Unauthorized.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -15,17 +21,14 @@
   <div class="topnav-inner">
     <a href="https://orquestraio.com" class="topnav-logo">
       <div class="topnav-logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
       </div>
       <span class="topnav-logo-text">Orquestraio</span>
       <span class="topnav-version">v0.4</span>
     </a>
     <div class="topnav-right">
-      <a href="https://github.com/vitinh0z/orquestraio" class="topnav-icon-btn" target="_blank" rel="noopener" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </a>
       <button class="topnav-icon-btn" onclick="toggleTheme()" title="Alternar tema">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg aria-hidden="true" focusable="false" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </div>
@@ -33,18 +36,18 @@
 
 <aside class="sidebar">
   <div class="sidebar-section">
-    <div class="sidebar-section-label">Inicio</div>
-    <a href="index.html" class="sidebar-item">Introducao</a>
+    <div class="sidebar-section-label">Início</div>
+    <a href="index.html" class="sidebar-item">Introdução</a>
     <a href="quickstart.html" class="sidebar-item">Primeiros Passos</a>
-    <a href="autenticacao.html" class="sidebar-item active">Autenticacao</a>
-    <a href="glossario.html" class="sidebar-item">Glossario</a>
+    <a href="autenticacao.html" class="sidebar-item active">Autenticação</a>
+    <a href="glossario.html" class="sidebar-item">Glossário</a>
     <a href="changelog.html" class="sidebar-item">Changelog</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">API</div>
-    <a href="referencia-api.html" class="sidebar-item">Referencia da API</a>
+    <a href="referencia-api.html" class="sidebar-item">Referência da API</a>
     <a href="processar-pagamento.html" class="sidebar-item">Processar Pagamento</a>
-    <a href="metodos-pagamento.html" class="sidebar-item">Metodos de Pagamento</a>
+    <a href="metodos-pagamento.html" class="sidebar-item">Métodos de Pagamento</a>
     <a href="smartrouter.html" class="sidebar-item">SmartRouter</a>
     <a href="webhooks.html" class="sidebar-item">Webhooks</a>
     <a href="erros-status.html" class="sidebar-item">Erros &amp; Status</a>
@@ -52,13 +55,13 @@
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Funcionalidades</div>
-    <a href="resiliencia.html" class="sidebar-item">Resiliencia</a>
-    <a href="seguranca.html" class="sidebar-item">Seguranca</a>
+    <a href="resiliencia.html" class="sidebar-item">Resiliência</a>
+    <a href="seguranca.html" class="sidebar-item">Segurança</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Guias</div>
     <a href="sandbox.html" class="sidebar-item">Sandbox &amp; MOCK</a>
-    <a href=migracao.html class=sidebar-item>Guia de Migracao</a>
+    <a href=migracao.html class=sidebar-item>Guia de Migração</a>
     <a href=recipes.html class=sidebar-item>Recipes</a>
   </div>
 </aside>
@@ -66,17 +69,19 @@
 <div class="shell">
   <main class="main">
 
-    <div class="section-label">Autenticacao</div>
+    <header class="page-head">
+    <nav class="crumb" aria-label="Navegação estrutural (breadcrumb)"><a href="index.html">Documentação</a><span aria-hidden="true">/</span>Autenticação</nav>
     <h1 class="section-title">API Key via header HTTP</h1>
     <div class="reading-time-badge">
-      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
       4 min de leitura
     </div>
+    </header>
     <p class="section-desc">Todas as requisições precisam do header <code>x-api-key</code> com a chave do tenant. Requisições sem header válido retornam <code>401 Unauthorized</code> antes de qualquer processamento.</p>
 
     <div class="callout callout-warning">
       <span class="callout-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       </span>
       <div class="callout-body"><strong>Nunca exponha sua API key no frontend.</strong> Faça todas as chamadas pelo backend. Chaves comprometidas podem ser revogadas no painel sem downtime.</div>
     </div>
@@ -85,7 +90,7 @@
 
     <!-- PREFIXOS -->
     <h2 id="prefixos">Prefixos: <code>Oz_live_</code> vs <code>Oz_test_</code></h2>
-    <p>O prefixo da chave indica o ambiente ao qual ela pertence. Nunca use uma chave de produção em testes — isso gera transações reais e cobranças reais.</p>
+    <p>O prefixo da chave indica o ambiente ao qual ela pertence. Nunca use uma chave de produção em testes: isso gera transações e cobranças reais.</p>
 
     <table class="doc-table">
       <thead><tr><th>Prefixo</th><th>Ambiente</th><th>Gateways disponíveis</th><th>Gera cobranças?</th></tr></thead>
@@ -93,7 +98,7 @@
         <tr>
           <td><code>Oz_live_</code></td>
           <td>Produção</td>
-          <td>Stripe, MercadoPago, PayPal</td>
+          <td>Stripe, Mercado Pago, PayPal</td>
           <td><strong style="color:var(--red);">Sim</strong></td>
         </tr>
         <tr>
@@ -103,7 +108,7 @@
           <td>Não</td>
         </tr>
         <tr>
-          <td><code>orquestraio-livre-123</code></td>
+          <td>Chave do <code>data.sql</code></td>
           <td>Desenvolvimento local</td>
           <td>Somente MOCK</td>
           <td>Não</td>
@@ -111,7 +116,7 @@
       </tbody>
     </table>
 
-    <p>A chave de desenvolvimento <code>orquestraio-livre-123</code> está incluída no <code>data.sql</code> e é carregada automaticamente pelo Docker. Use-a para testes locais com o gateway <code>MOCK</code>.</p>
+    <p>A chave de desenvolvimento está incluída no <code>data.sql</code> e é carregada automaticamente pelo Docker. Use-a para testes locais com o gateway <code>MOCK</code>.</p>
 
     <!-- GERAR REVOGAR -->
     <h2 id="gerenciar">Gerar e Revogar Chaves</h2>
@@ -120,12 +125,12 @@
     <div style="border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;margin:1.25rem 0;">
       <div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);">
         <div style="padding:1rem;border-right:1px solid var(--border);">
-          <div style="font-family:var(--font-mono);font-size:0.62rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);margin-bottom:0.5rem;">Gerar nova chave</div>
-          <p style="font-size:0.82rem;margin:0;">Acesse o painel → Configurações → API Keys → <strong>Nova Chave</strong>. O valor completo é exibido <em>uma única vez</em> — copie e armazene com segurança. O Orquestraio guarda apenas o hash.</p>
+          <div style="font-family:var(--font-mono);font-size:0.8125rem;color:var(--text-3);margin-bottom:0.5rem;">Gerar nova chave</div>
+          <p style="font-size:0.82rem;margin:0;">Acesse o painel → Configurações → API Keys → <strong>Nova Chave</strong>. O valor completo é exibido <em>uma única vez</em>: copie e armazene com segurança. O Orquestraio guarda apenas o hash.</p>
         </div>
         <div style="padding:1rem;">
-          <div style="font-family:var(--font-mono);font-size:0.62rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);margin-bottom:0.5rem;">Revogar chave</div>
-          <p style="font-size:0.82rem;margin:0;">Acesse o painel → Configurações → API Keys → <strong>Revogar</strong>. A revogação é <strong>instantânea</strong> — todas as requisições usando aquela chave passam a retornar <code>401</code> imediatamente. Nenhum downtime.</p>
+          <div style="font-family:var(--font-mono);font-size:0.8125rem;color:var(--text-3);margin-bottom:0.5rem;">Revogar chave</div>
+          <p style="font-size:0.82rem;margin:0;">Acesse o painel → Configurações → API Keys → <strong>Revogar</strong>. A revogação é <strong>instantânea</strong>: todas as requisições usando aquela chave passam a retornar <code>401</code> imediatamente. Nenhum downtime.</p>
         </div>
       </div>
       <div style="padding:0.875rem 1rem;background:var(--bg-surface);font-size:0.8rem;color:var(--text-2);">
@@ -187,9 +192,9 @@ function toggleTheme(){
 }
 function applyTheme(){
   const saved=localStorage.getItem('theme');
-  if(saved==='light'){
-    document.documentElement.setAttribute('data-theme','light');
-    document.getElementById('themeIcon').innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  if(saved==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.getElementById('themeIcon').innerHTML='<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
   }
 }
 applyTheme();

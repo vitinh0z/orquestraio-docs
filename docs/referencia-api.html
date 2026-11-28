@@ -1,59 +1,19 @@
 ﻿<!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Referência da API — Orquestraio Docs</title>
+<title>Referência da API | Orquestraio Docs</title>
+<meta name="description" content="Referência dos endpoints POST /v1/payments e GET /v1/payments/{paymentId} da API REST do Orquestraio: campos, respostas, enums e códigos de erro.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<style>
-.api-base{
-  display:flex;align-items:center;gap:0.75rem;
-  padding:0.75rem 1rem;
-  background:var(--bg-alt);border:1px solid var(--border-2);
-  border-radius:var(--radius-md);margin:1.25rem 0;
-  font-family:var(--font-mono);font-size:0.8rem;
-}
-.api-base-label{color:var(--text-3);font-size:0.62rem;text-transform:uppercase;letter-spacing:0.08em;flex-shrink:0;}
-.api-base-url{color:var(--brand);word-break:break-all;}
-.response-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:0;}
-.response-tab{
-  padding:0.4rem 0.875rem;
-  font-family:var(--font-mono);font-size:0.68rem;
-  background:none;border:none;cursor:pointer;
-  color:var(--text-3);border-bottom:2px solid transparent;
-  transition:color var(--transition);
-}
-.response-tab.active{color:var(--brand);border-bottom-color:var(--brand);}
-.response-tab.err{color:var(--text-3);}
-.response-tab.err.active{color:var(--red);border-bottom-color:var(--red);}
-.response-pane{display:none;}
-.response-pane.active{display:block;}
-.response-wrap{
-  border:1px solid var(--border);border-radius:var(--radius-md);
-  margin:1.25rem 0;overflow:hidden;
-}
-.response-header{
-  padding:0 0.875rem;background:var(--bg-surface);
-  border-bottom:1px solid var(--border);min-height:38px;
-  display:flex;align-items:center;
-}
-.response-body{
-  padding:1.1rem 1.25rem;font-family:var(--font-mono);font-size:0.77rem;
-  line-height:1.9;color:#b0aac8;background:var(--bg-alt);white-space:pre;overflow-x:auto;
-}
-.enum-list{display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.5rem 0 1rem;}
-.enum-val{
-  font-family:var(--font-mono);font-size:0.7rem;
-  padding:0.15rem 0.5rem;border-radius:4px;
-  background:var(--bg-surface);border:1px solid var(--border);
-  color:var(--purple);
-}
-.endpoint-section{margin:2.5rem 0;}
-.field-type{font-family:var(--font-mono);font-size:0.7rem;color:var(--blue);flex-shrink:0;}
-</style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -61,17 +21,14 @@
   <div class="topnav-inner">
     <a href="https://orquestraio.com" class="topnav-logo">
       <div class="topnav-logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
       </div>
       <span class="topnav-logo-text">Orquestraio</span>
       <span class="topnav-version">v0.4</span>
     </a>
     <div class="topnav-right">
-      <a href="https://github.com/vitinh0z/orquestraio" class="topnav-icon-btn" target="_blank" rel="noopener" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </a>
       <button class="topnav-icon-btn" onclick="toggleTheme()" title="Alternar tema">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg aria-hidden="true" focusable="false" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </div>
@@ -79,32 +36,32 @@
 
 <aside class="sidebar">
   <div class="sidebar-section">
-    <div class="sidebar-section-label">Inicio</div>
-    <a href="index.html" class="sidebar-item">Introducao</a>
+    <div class="sidebar-section-label">Início</div>
+    <a href="index.html" class="sidebar-item">Introdução</a>
     <a href="quickstart.html" class="sidebar-item">Primeiros Passos</a>
-    <a href="autenticacao.html" class="sidebar-item">Autenticacao</a>
-    <a href="glossario.html" class="sidebar-item">Glossario</a>
+    <a href="autenticacao.html" class="sidebar-item">Autenticação</a>
+    <a href="glossario.html" class="sidebar-item">Glossário</a>
     <a href="changelog.html" class="sidebar-item">Changelog</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">API</div>
-    <a href="referencia-api.html" class="sidebar-item active">Referencia da API</a>
+    <a href="referencia-api.html" class="sidebar-item active">Referência da API</a>
     <a href="processar-pagamento.html" class="sidebar-item">Processar Pagamento</a>
-    <a href="metodos-pagamento.html" class="sidebar-item">Metodos de Pagamento</a>
+    <a href="metodos-pagamento.html" class="sidebar-item">Métodos de Pagamento</a>
     <a href="smartrouter.html" class="sidebar-item">SmartRouter</a>
     <a href="webhooks.html" class="sidebar-item">Webhooks</a>
-    <a href="erros-status.html" class="sidebar-item">Erros & Status</a>
+    <a href="erros-status.html" class="sidebar-item">Erros &amp; Status</a>
     <a href="rate-limiting.html" class="sidebar-item">Rate Limiting</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Funcionalidades</div>
-    <a href="resiliencia.html" class="sidebar-item">Resiliencia</a>
-    <a href="seguranca.html" class="sidebar-item">Seguranca</a>
+    <a href="resiliencia.html" class="sidebar-item">Resiliência</a>
+    <a href="seguranca.html" class="sidebar-item">Segurança</a>
   </div>
   <div class="sidebar-section">
     <div class="sidebar-section-label">Guias</div>
-    <a href="sandbox.html" class="sidebar-item">Sandbox & MOCK</a>
-    <a href="migracao.html" class="sidebar-item">Guia de Migracao</a>
+    <a href="sandbox.html" class="sidebar-item">Sandbox &amp; MOCK</a>
+    <a href="migracao.html" class="sidebar-item">Guia de Migração</a>
     <a href="recipes.html" class="sidebar-item">Recipes</a>
   </div>
 </aside>
@@ -113,13 +70,15 @@
 <div class="subpage-toc"></div>
   <main class="main">
 
-    <div class="section-label">API</div>
+    <header class="page-head">
+    <nav class="crumb" aria-label="Navegação estrutural (breadcrumb)"><a href="index.html">Documentação</a><span aria-hidden="true">/</span>API</nav>
     <h1 class="section-title">Referência da API</h1>
     <div class="reading-time-badge">
-      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
       10 min de leitura
     </div>
-    <p class="section-desc">Documentação completa de todos os endpoints, campos, tipos e respostas da API REST do Orquestraio.</p>
+    </header>
+    <p class="section-desc">Endpoints, campos, tipos e respostas da API REST do Orquestraio.</p>
 
     <h2>Base URL</h2>
     <div class="api-base">
@@ -139,8 +98,8 @@
         <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
       </div>
       <div class="codeblock-body">
-<div class="tab-pane active"><span class="t-header">x-api-key</span>: <span class="t-str">Oz_live_xxxxxxxxxxxxxxxx</span>
-<span class="t-comment"># Ambiente de dev: orquestraio-livre-123</span></div>
+<pre class="tab-pane active"><span class="t-header">x-api-key</span>: <span class="t-str">Oz_live_xxxxxxxxxxxxxxxx</span>
+<span class="t-comment"># Ambiente de dev: a chave está no data.sql</span></pre>
       </div>
     </div>
     <p>Chaves de produção têm prefixo <code>Oz_live_</code>. Chaves de teste têm prefixo <code>Oz_test_</code>. Ver <a href="autenticacao.html">Autenticação</a>.</p>
@@ -170,91 +129,91 @@
         <div class="param-row">
           <div class="param-name">idempotencyKey</div>
           <div class="param-req">req</div>
-          <div class="param-desc"><span class="field-type">string</span> — Chave única para garantir que o pagamento não seja processado duas vezes. Use UUID v4 vinculado ao ID do pedido no seu sistema. Max 255 chars. Ver <a href="resiliencia.html">Idempotência</a>.</div>
+          <div class="param-desc"><span class="field-type">string</span>: Chave única para garantir que o pagamento não seja processado duas vezes. Use UUID v4 vinculado ao ID do pedido no seu sistema. Máx. 255 caracteres. Ver <a href="resiliencia.html">Idempotência</a>.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">amount</div>
           <div class="param-req">req</div>
-          <div class="param-desc"><span class="field-type">number</span> — Valor do pagamento em reais (não centavos). Exemplo: <code>50.00</code>. Mínimo: <code>0.01</code>. Máximo: <code>999999.99</code>.</div>
+          <div class="param-desc"><span class="field-type">number</span>: Valor do pagamento em reais (não centavos). Exemplo: <code>50.00</code>. Mínimo: <code>0.01</code>. Máximo: <code>999999.99</code>.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">currency</div>
           <div class="param-req">req</div>
-          <div class="param-desc"><span class="field-type">string</span> — Código ISO 4217 da moeda. Atualmente apenas <code>"BRL"</code> é suportado.</div>
+          <div class="param-desc"><span class="field-type">string</span>: Código ISO 4217 da moeda. Atualmente apenas <code>"BRL"</code> é suportado.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">paymentMethodRequest</div>
           <div class="param-req">req</div>
-          <div class="param-desc"><span class="field-type">object</span> — Define o método de pagamento. Ver objeto abaixo.</div>
+          <div class="param-desc"><span class="field-type">object</span>: Define o método de pagamento. Ver objeto abaixo.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">paymentMethodRequest.type</div>
           <div class="param-req">req</div>
-          <div class="param-desc"><span class="field-type">enum</span> — Tipo do método. Valores: <code>pix</code> · <code>boleto</code> · <code>card_token</code>. Ver <a href="metodos-pagamento.html">Métodos de Pagamento</a>.</div>
+          <div class="param-desc"><span class="field-type">enum</span>: Tipo do método. Valores: <code>pix</code>, <code>boleto</code>, <code>card_token</code>. Ver <a href="metodos-pagamento.html">Métodos de Pagamento</a>.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">paymentMethodRequest.token</div>
           <div class="param-opt">opt</div>
-          <div class="param-desc"><span class="field-type">string | null</span> — Token do cartão gerado no frontend (ex: Stripe.js, MP Checkout). Obrigatório quando <code>type: "card_token"</code>. Omita para <code>pix</code> e <code>boleto</code>.</div>
+          <div class="param-desc"><span class="field-type">string | null</span>: Token do cartão gerado no frontend (ex.: Stripe.js, Mercado Pago Checkout). Obrigatório quando <code>type: "card_token"</code>. Omita para <code>pix</code> e <code>boleto</code>.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">customer</div>
           <div class="param-req">req</div>
-          <div class="param-desc"><span class="field-type">object</span> — Dados do pagador.</div>
+          <div class="param-desc"><span class="field-type">object</span>: Dados do pagador.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">customer.id</div>
           <div class="param-req">req</div>
-          <div class="param-desc"><span class="field-type">string</span> — ID único do cliente no seu sistema.</div>
+          <div class="param-desc"><span class="field-type">string</span>: ID único do cliente no seu sistema.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">customer.email</div>
           <div class="param-req">req</div>
-          <div class="param-desc"><span class="field-type">string</span> — E-mail do cliente. Usado pelo gateway para antifraude e recibo.</div>
+          <div class="param-desc"><span class="field-type">string</span>: E-mail do cliente. Usado pelo gateway para antifraude e recibo.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">customer.document</div>
           <div class="param-opt">opt</div>
-          <div class="param-desc"><span class="field-type">string</span> — CPF ou CNPJ do cliente. Obrigatório para PIX e Boleto na maioria dos gateways. Formato: <code>"123.456.789-01"</code> ou <code>"12.345.678/0001-90"</code>.</div>
+          <div class="param-desc"><span class="field-type">string</span>: CPF ou CNPJ do cliente. Obrigatório para PIX e Boleto na maioria dos gateways. Formato: <code>"123.456.789-01"</code> ou <code>"12.345.678/0001-90"</code>.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">customer.name</div>
           <div class="param-opt">opt</div>
-          <div class="param-desc"><span class="field-type">string</span> — Nome completo do cliente.</div>
+          <div class="param-desc"><span class="field-type">string</span>: Nome completo do cliente.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">metadata</div>
           <div class="param-opt">opt</div>
-          <div class="param-desc"><span class="field-type">object</span> — Metadados opcionais de controle.</div>
+          <div class="param-desc"><span class="field-type">object</span>: Metadados opcionais de controle.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">metadata.gateway</div>
           <div class="param-opt">opt</div>
-          <div class="param-desc"><span class="field-type">enum</span> — Força o uso de um gateway específico. Se omitido, o SmartRouter escolhe automaticamente. Valores: <code>STRIPE</code> · <code>MERCADO_PAGO</code> · <code>PAYPAL</code> · <code>ABACATE_PAY</code> · <code>MOCK</code>.</div>
+          <div class="param-desc"><span class="field-type">enum</span>: Força o uso de um gateway específico. Se omitido, o SmartRouter escolhe automaticamente. Valores: <code>STRIPE</code>, <code>MERCADO_PAGO</code>, <code>PAYPAL</code>, <code>ABACATE_PAY</code>, <code>MOCK</code>.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">metadata.orderId</div>
           <div class="param-opt">opt</div>
-          <div class="param-desc"><span class="field-type">string</span> — ID do pedido no seu sistema. Retornado na resposta e nos webhooks para correlação.</div>
+          <div class="param-desc"><span class="field-type">string</span>: ID do pedido no seu sistema. Retornado na resposta e nos webhooks para correlação.</div>
         </div>
 
         <div class="param-row">
           <div class="param-name">metadata.description</div>
           <div class="param-opt">opt</div>
-          <div class="param-desc"><span class="field-type">string</span> — Descrição do pagamento. Aparece no extrato do cliente e no painel do gateway. Max 255 chars.</div>
+          <div class="param-desc"><span class="field-type">string</span>: Descrição do pagamento. Aparece no extrato do cliente e no painel do gateway. Máx. 255 caracteres.</div>
         </div>
       </div>
 
@@ -269,7 +228,7 @@
           <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
         </div>
         <div class="codeblock-body">
-<div class="tab-pane active" id="ref-curl"><span class="t-method">curl</span> <span class="t-flag">-X</span> POST https://api.orquestraio.com<span class="t-url">/v1/payments</span> <span class="t-punct">\</span>
+<pre class="tab-pane active" id="ref-curl"><span class="t-method">curl</span> <span class="t-flag">-X</span> POST https://api.orquestraio.com<span class="t-url">/v1/payments</span> <span class="t-punct">\</span>
   <span class="t-flag">-H</span> <span class="t-str">"x-api-key: Oz_live_xxxx"</span> <span class="t-punct">\</span>
   <span class="t-flag">-H</span> <span class="t-str">"Content-Type: application/json"</span> <span class="t-punct">\</span>
   <span class="t-flag">-d</span> <span class="t-str">'{
@@ -290,8 +249,8 @@
     "orderId": "ord_9x2m1a",
     "description": "Plano Pro — Junho 2026"
   }
-}'</span></div>
-<div class="tab-pane" id="ref-js"><span class="t-key">const</span> res = <span class="t-key">await</span> fetch(<span class="t-str">'https://api.orquestraio.com/v1/payments'</span>, {
+}'</span></pre>
+<pre class="tab-pane" id="ref-js"><span class="t-key">const</span> res = <span class="t-key">await</span> fetch(<span class="t-str">'https://api.orquestraio.com/v1/payments'</span>, {
   method: <span class="t-str">'POST'</span>,
   headers: {
     <span class="t-str">'x-api-key'</span>: process.env.OZ_API_KEY,
@@ -314,8 +273,8 @@
     },
   }),
 });
-<span class="t-key">const</span> payment = <span class="t-key">await</span> res.json();</div>
-<div class="tab-pane" id="ref-py">import requests, uuid
+<span class="t-key">const</span> payment = <span class="t-key">await</span> res.json();</pre>
+<pre class="tab-pane" id="ref-py">import requests, uuid
 
 payment = requests.post(
     <span class="t-str">"https://api.orquestraio.com/v1/payments"</span>,
@@ -339,7 +298,7 @@ payment = requests.post(
             <span class="t-str">"description"</span>: <span class="t-str">"Plano Pro — Junho 2026"</span>,
         },
     }
-).json()</div>
+).json()</pre>
         </div>
       </div>
 
@@ -347,15 +306,15 @@ payment = requests.post(
       <div class="response-wrap">
         <div class="response-header">
           <div class="response-tabs">
-            <button class="response-tab active" data-rtab="r201" onclick="switchRTab(event)">201 APPROVED</button>
-            <button class="response-tab" data-rtab="r201p" onclick="switchRTab(event)">201 PENDING</button>
-            <button class="response-tab err" data-rtab="r422" onclick="switchRTab(event)">422 DECLINED</button>
+            <button class="response-tab active" data-rtab="r201" onclick="switchRTab(event)"><code>201 APPROVED</code></button>
+            <button class="response-tab" data-rtab="r201p" onclick="switchRTab(event)"><code>201 PENDING</code></button>
+            <button class="response-tab err" data-rtab="r422" onclick="switchRTab(event)"><code>422 DECLINED</code></button>
             <button class="response-tab err" data-rtab="r400" onclick="switchRTab(event)">400 Bad Request</button>
             <button class="response-tab err" data-rtab="r409" onclick="switchRTab(event)">409 Conflict</button>
           </div>
         </div>
         <div class="response-body">
-<div class="response-pane active" id="r201">{
+<pre class="response-pane active" id="r201">{
   <span class="t-key">"paymentId"</span>: <span class="t-str">"550e8400-e29b-41d4-a716-446655440000"</span>,
   <span class="t-key">"status"</span>: <span class="t-ok">"APPROVED"</span>,
   <span class="t-key">"amount"</span>: <span class="t-num">149.90</span>,
@@ -369,8 +328,8 @@ payment = requests.post(
     <span class="t-key">"orderId"</span>: <span class="t-str">"ord_9x2m1a"</span>
   },
   <span class="t-key">"createdAt"</span>: <span class="t-str">"2026-06-06T15:30:00Z"</span>
-}</div>
-<div class="response-pane" id="r201p">{
+}</pre>
+<pre class="response-pane" id="r201p">{
   <span class="t-key">"paymentId"</span>: <span class="t-str">"7c9e6679-7425-40de-944b-e07fc1f90ae7"</span>,
   <span class="t-key">"status"</span>: <span class="t-str">"PENDING"</span>,
   <span class="t-key">"amount"</span>: <span class="t-num">149.90</span>,
@@ -382,8 +341,8 @@ payment = requests.post(
     <span class="t-key">"boletoDueDate"</span>: <span class="t-str">"2026-06-09"</span>
   },
   <span class="t-key">"createdAt"</span>: <span class="t-str">"2026-06-06T15:30:00Z"</span>
-}</div>
-<div class="response-pane" id="r422">{
+}</pre>
+<pre class="response-pane" id="r422">{
   <span class="t-key">"paymentId"</span>: <span class="t-str">"3b1f8a9c-4c2d-4e3a-b4c5-1d2e3f4a5b6c"</span>,
   <span class="t-key">"status"</span>: <span class="t-err">"DECLINED"</span>,
   <span class="t-key">"amount"</span>: <span class="t-num">149.90</span>,
@@ -394,19 +353,19 @@ payment = requests.post(
     <span class="t-key">"declineMessage"</span>: <span class="t-str">"Saldo insuficiente"</span>
   },
   <span class="t-key">"createdAt"</span>: <span class="t-str">"2026-06-06T15:30:00Z"</span>
-}</div>
-<div class="response-pane" id="r400">{
+}</pre>
+<pre class="response-pane" id="r400">{
   <span class="t-key">"error"</span>: <span class="t-err">"VALIDATION_ERROR"</span>,
   <span class="t-key">"message"</span>: <span class="t-str">"Campo obrigatório ausente: customer.email"</span>,
   <span class="t-key">"field"</span>: <span class="t-str">"customer.email"</span>,
   <span class="t-key">"timestamp"</span>: <span class="t-str">"2026-06-06T15:30:00Z"</span>
-}</div>
-<div class="response-pane" id="r409">{
+}</pre>
+<pre class="response-pane" id="r409">{
   <span class="t-key">"error"</span>: <span class="t-err">"IDEMPOTENCY_CONFLICT"</span>,
   <span class="t-key">"message"</span>: <span class="t-str">"idempotencyKey já foi usado com um payload diferente"</span>,
   <span class="t-key">"originalPaymentId"</span>: <span class="t-str">"550e8400-e29b-41d4-a716-446655440000"</span>,
   <span class="t-key">"timestamp"</span>: <span class="t-str">"2026-06-06T15:30:00Z"</span>
-}</div>
+}</pre>
         </div>
       </div>
 
@@ -415,31 +374,31 @@ payment = requests.post(
         <div class="params-head"><span>Campo</span><span></span><span>Descrição</span></div>
         <div class="param-row">
           <div class="param-name">paymentId</div><div></div>
-          <div class="param-desc"><span class="field-type">string (UUID)</span> — Identificador único do pagamento no Orquestraio. Use para rastrear e reconciliar.</div>
+          <div class="param-desc"><span class="field-type">string (UUID)</span>: Identificador único do pagamento no Orquestraio. Use para rastrear e reconciliar.</div>
         </div>
         <div class="param-row">
           <div class="param-name">status</div><div></div>
-          <div class="param-desc"><span class="field-type">enum</span> — <code>APPROVED</code> · <code>DECLINED</code> · <code>PENDING</code>. Ver tabela de status abaixo.</div>
+          <div class="param-desc"><span class="field-type">enum</span>: <code>APPROVED</code>, <code>DECLINED</code>, <code>PENDING</code>. Ver tabela de status abaixo.</div>
         </div>
         <div class="param-row">
           <div class="param-name">details.provider</div><div></div>
-          <div class="param-desc"><span class="field-type">string</span> — Gateway que processou o pagamento. Reflete a escolha do SmartRouter.</div>
+          <div class="param-desc"><span class="field-type">string</span>: Gateway que processou o pagamento. Reflete a escolha do SmartRouter.</div>
         </div>
         <div class="param-row">
           <div class="param-name">details.pixCode</div><div></div>
-          <div class="param-desc"><span class="field-type">string?</span> — Payload do QR Code PIX. Presente quando <code>type: pix</code> e status <code>APPROVED</code>.</div>
+          <div class="param-desc"><span class="field-type">string?</span>: Payload do QR Code PIX. Presente quando <code>type: pix</code> e status <code>APPROVED</code>.</div>
         </div>
         <div class="param-row">
           <div class="param-name">details.boletoBarcode</div><div></div>
-          <div class="param-desc"><span class="field-type">string?</span> — Linha digitável do boleto. Presente quando <code>type: boleto</code>.</div>
+          <div class="param-desc"><span class="field-type">string?</span>: Linha digitável do boleto. Presente quando <code>type: boleto</code>.</div>
         </div>
         <div class="param-row">
           <div class="param-name">details.declineCode</div><div></div>
-          <div class="param-desc"><span class="field-type">string?</span> — Código de recusa normalizado. Presente quando <code>status: DECLINED</code>.</div>
+          <div class="param-desc"><span class="field-type">string?</span>: Código de recusa normalizado. Presente quando <code>status: DECLINED</code>.</div>
         </div>
         <div class="param-row">
           <div class="param-name">createdAt</div><div></div>
-          <div class="param-desc"><span class="field-type">string (ISO 8601)</span> — Timestamp de criação em UTC.</div>
+          <div class="param-desc"><span class="field-type">string (ISO 8601)</span>: Timestamp de criação em UTC.</div>
         </div>
       </div>
     </div>
@@ -463,7 +422,7 @@ payment = requests.post(
         <div class="param-row">
           <div class="param-name">paymentId</div>
           <div class="param-req">req</div>
-          <div class="param-desc"><span class="field-type">string (UUID) · path param</span> — O ID retornado na criação do pagamento.</div>
+          <div class="param-desc"><span class="field-type">string (UUID) · path param</span>: O ID retornado na criação do pagamento.</div>
         </div>
       </div>
 
@@ -473,14 +432,14 @@ payment = requests.post(
           <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
         </div>
         <div class="codeblock-body">
-<div class="tab-pane active"><span class="t-method">curl</span> https://api.orquestraio.com<span class="t-url">/v1/payments/550e8400-e29b-41d4-a716-446655440000</span> <span class="t-punct">\</span>
-  <span class="t-flag">-H</span> <span class="t-str">"x-api-key: Oz_live_xxxx"</span></div>
+<pre class="tab-pane active"><span class="t-method">curl</span> https://api.orquestraio.com<span class="t-url">/v1/payments/550e8400-e29b-41d4-a716-446655440000</span> <span class="t-punct">\</span>
+  <span class="t-flag">-H</span> <span class="t-str">"x-api-key: Oz_live_xxxx"</span></pre>
         </div>
       </div>
 
       <div class="callout callout-tip">
         <span class="callout-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
         </span>
         <div class="callout-body"><strong>Prefira webhooks:</strong> Use este endpoint apenas como fallback. Configure webhooks para receber atualizações de status em tempo real sem precisar fazer polling.</div>
       </div>
@@ -508,19 +467,19 @@ payment = requests.post(
 
     <h3>metadata.gateway</h3>
     <div class="enum-list">
-      <span class="enum-val">STRIPE</span>
-      <span class="enum-val">MERCADO_PAGO</span>
-      <span class="enum-val">PAYPAL</span>
-      <span class="enum-val">ABACATE_PAY</span>
-      <span class="enum-val">MOCK</span>
+      <samp class="enum-val">STRIPE</samp>
+      <samp class="enum-val">MERCADO_PAGO</samp>
+      <samp class="enum-val">PAYPAL</samp>
+      <samp class="enum-val">ABACATE_PAY</samp>
+      <samp class="enum-val">MOCK</samp>
     </div>
-    <p>Quando omitido, o <a href="smartrouter.html">SmartRouter</a> escolhe automaticamente baseado em disponibilidade, taxa de sucesso e regras configuradas.</p>
+    <p>Quando omitido, o <a href="smartrouter.html">SmartRouter</a> escolhe automaticamente com base em disponibilidade, taxa de sucesso e regras configuradas.</p>
 
     <h3>status</h3>
     <div class="enum-list">
-      <span class="enum-val">APPROVED</span>
-      <span class="enum-val">DECLINED</span>
-      <span class="enum-val">PENDING</span>
+      <samp class="enum-val">APPROVED</samp>
+      <samp class="enum-val">DECLINED</samp>
+      <samp class="enum-val">PENDING</samp>
     </div>
     <table class="doc-table">
       <thead><tr><th>Status</th><th>Descrição</th><th>Próximo passo</th></tr></thead>
@@ -534,7 +493,7 @@ payment = requests.post(
     <div class="divider"></div>
 
     <h2>Códigos de Erro</h2>
-    <p>Todos os erros retornam JSON com campos <code>error</code> (código) e <code>message</code> (descrição legível). Ver referência completa em <a href="erros-status.html">Erros & Status</a>.</p>
+    <p>Todos os erros retornam JSON com campos <code>error</code> (código) e <code>message</code> (descrição legível). Ver referência completa em <a href="erros-status.html">Erros &amp; Status</a>.</p>
     <table class="doc-table">
       <thead><tr><th>HTTP</th><th>error</th><th>Causa</th></tr></thead>
       <tbody>
@@ -564,9 +523,9 @@ function toggleTheme(){
 }
 function applyTheme(){
   const saved=localStorage.getItem('theme');
-  if(saved==='light'){
-    document.documentElement.setAttribute('data-theme','light');
-    document.getElementById('themeIcon').innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  if(saved==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.getElementById('themeIcon').innerHTML='<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
   }
 }
 applyTheme();
